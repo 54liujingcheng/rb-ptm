@@ -35,16 +35,16 @@
 \hrule height 0.85pt
 \vspace{3.5pt}
 
-\begin{highlightbox}[一页核心摘要：两层递进创新（先改进 PTM 推断与理论，再由理论导出 LLM 零遗忘接口）]
+\begin{highlightbox}[一页核心摘要：工作定位与两层递进贡献（基于经典机制的系统融合、理论分析与 LLM 接口验证）]
 \small
-\textbf{第一层（PTM 本体的算法与理论创新）}：神经自动机长期困于三难困境——软纸带（NTM/Soft-Tape）遇歧义发生期望均值弥散；精确动态规划神经栈（ND-Stack $O(T^3)$）与 ICLR 2024 Stack-Attention 受限于 Type-2 上下文无关天花板；常规离散采样（REINFORCE/SMC）方差大且重复路径挤死正确分支。我们提出 \textbf{State-Merged Differentiable Beam-FIVO RB-PTM}（有限状态 $|Q|=8$ 解析边缘化 + 增量哈希精确重复纸带配置归并），在线性 $O(KT)$ 内打破上述三难，并证明 \textbf{Motzkin 路径折叠定理（定理 1）} 与 \textbf{神经预言机零边际死锁 / $m^{-3/2}$ 存活壁垒定理（定理 2）}。仅 \textbf{2,285 参数}即在 $L\le 24\to 240$（\textbf{10$\times$ 外推}）以 \textbf{5.8$\times$--29.5$\times$} 压制 96K--157K 基线，并在三大超 CFL 语言（$a^nb^nc^n, www, ww^Rw$）上击穿 2024 \textbf{Stack-Attention TF (217K)}（$www$ 5/5 零方差 \texttt{0.146} vs \texttt{2.30}，低 \textbf{15.7$\times$}）。\\
-\textbf{第二层（由定理 2 必然导出的大模型零遗忘落地，非随意嫁接）}：常规向冻结 LLM 残差流嫁接随机 MLP 桥接层（360K）因违反定理 2（初始边际 $\Delta\mathcal{L}_0=0$ 零梯度死锁）而失败且诱发灾难性遗忘（PPL 炸至 349--7,647）。受定理 2 指导，我们改用冻结 124M GPT-2 原生可读的\textbf{单槽 KV 解掩码接口（KV-Pointer RB-PTM，仅 14,593 参数 = 0.011\%）}，凭步 0 原生 $\Delta\mathcal{L}_0\gg 0$ 瞬间破冰：在未见真实英文词表上将 StreamingLLM-W4 长程主谓一致拉升 \textbf{+40\% 至 +73\%}（\texttt{D2..D5}: $9\%\text{--}13\%\to 52\%\text{--}79\%$），且真实英文散文 PPL 从 \textbf{81.7 反降至 76.2}（零灾难性遗忘）。此外在白盒四路因果指针手术（\texttt{0.996/0.992} 正交控制，置零跌回 \texttt{0.479}）、714 份 Python 3.12 源码（最优 OOD PPL \texttt{12.81}）及无括号 Garden-Path 边界上完成全面验证。
+\textbf{第一层（离散纸带 PTM 的方法融合与优化分析）}：神经自动机长期困于三难困境——软纸带（NTM/Soft-Tape）遇歧义发生期望均值弥散；精确动态规划神经栈（ND-Stack $O(T^3)$）与 ICLR 2024 Stack-Attention 受限于 Type-2 上下文无关天花板；无重组离散采样方差大且重复路径挤死正确分支。我们将经典束搜索中的\textbf{假设重组（Hypothesis Recombination）}与\textbf{Rao-Blackwellized 粒子滤波（RBPF / FIVO）}引入端到端可微的离散读写纸带概率图灵机（\textbf{State-Merged RB-PTM}，辅以 $O(1)$ 增量纸带哈希），在线性 $O(KT)$ 内打破上述三难，并形式化分析其 \textbf{Motzkin 路径折叠增益（定理 1）} 与 \textbf{神经预言机零边际死锁 / $m^{-3/2}$ 存活壁垒（定理 2）}。仅 \textbf{2,285 参数}即在 $L\le 24\to 240$（\textbf{10$\times$ 外推}）以 \textbf{5.8$\times$--29.5$\times$} 压制 96K--157K 基线，并在三大超 CFL 语言（$a^nb^nc^n, www, ww^Rw$）上击穿 2024 \textbf{Stack-Attention TF (217K)}（$www$ 5/5 零方差 \texttt{0.146} vs \texttt{2.30}，低 \textbf{15.7$\times$}）。\\
+\textbf{第二层（由定理 2 导出的冻结大模型零遗忘 KV-Pointer 落地）}：常规向冻结 LLM 残差流嫁接随机 MLP 桥接层（360K）因违反定理 2（初始边际 $\Delta\mathcal{L}_0=0$ 零梯度死锁）而失败且诱发灾难性遗忘（PPL 炸至 349--7,647）。受定理 2 指导，我们改用冻结 124M GPT-2 原生可读的\textbf{单槽 KV 解掩码接口（KV-Pointer RB-PTM，仅 14,593 参数 = 0.011\%）}，凭步 0 原生 $\Delta\mathcal{L}_0\gg 0$ 打破死锁：在未见真实英文词表上将 StreamingLLM-W4 长程主谓一致拉升 \textbf{+40\% 至 +73\%}（\texttt{D2..D5}: $9\%\text{--}13\%\to 52\%\text{--}79\%$），且真实英文散文 PPL 从 \textbf{81.7 反降至 76.2}（零灾难性遗忘）。此外亦在白盒四路因果指针手术（\texttt{0.996/0.992} 正交控制，置零跌回 \texttt{0.479}）、714 份 Python 3.12 源码（最优 OOD PPL \texttt{12.81}）及无括号 Garden-Path 边界上完成全面验证。
 \end{highlightbox}
 
 \vspace{2pt}
-\section*{\normalsize 一、对概率图灵机（PTM）本身的核心方法创新与两项形式化定理（E7）}
+\section*{\normalsize 一、离散纸带 RB-PTM 方法融合（承继经典机制）与两项形式化分析（E7）}
 \small
-\textbf{1. 相对既有神经自动机/记忆架构的方法增量}：在标准粒子滤波变分目标（FIVO）基础上，我们构造了\textbf{双通道隐状态分解 + 精确重复配置归并}的离散读写纸带概率图灵机：（i）将有限控制状态 $q_t\in Q$（$|Q|=8$）与离散外部纸带配置 $z_t=(\tau_t, w_t, r_t)$ 分离，对 $q_t$ 在每条粒子内部作精确前向 HMM 解析边缘化（Rao-Blackwellization，消除状态采样方差）；（ii）对扩展出的 $|\mathcal{A}|K$ 个离散纸带候选，按精确配置等价类 $\mathcal{E}_m$（由 $O(1)$ 增量多项式纸带哈希与 $(w_t, r_t)$ 唯一标识）执行零近似归并：$\tilde{W}_m=\sum_{i\in\mathcal{E}_m}\tilde{w}_i$，$\bar{b}_m=\sum_{i\in\mathcal{E}_m}(\tilde{w}_i/\tilde{W}_m)b_i$，再执行 Top-$K$ 剪枝，保证全部 $K$ 个束槽严格存储互异的离散纸带假说。
+\textbf{1. 与既有基础技术的清晰界定}：本方法不声称从零发明基础统计/搜索组件——其中有限状态解析边缘化承继自 \textbf{Rao-Blackwellized 粒子滤波}（Doucet et al., 2000），变分序贯目标承继自 \textbf{FIVO}（Maddison et al., 2017），等价状态权重合并承继自 SMT/句法分析中的经典\textbf{假设重组（Hypothesis Recombination / DP State Merging）}（Huang \& Sagae, 2010 等）。本工作的增量在于将上述组件通过 $O(1)$ 增量多项式纸带哈希整合进端到端可微的\textbf{离散读写纸带概率图灵机}（将有限控制 $|Q|=8$ 解析边缘化，对扩展出的 $|\mathcal{A}|K$ 个候选按精确配置等价类 $\mathcal{E}_m$ 合并 $\tilde{W}_m=\sum_{i\in\mathcal{E}_m}\tilde{w}_i$、$\bar{b}_m=\sum_{i\in\mathcal{E}_m}(\tilde{w}_i/\tilde{W}_m)b_i$ 后 Top-$K$ 剪枝），并给出该机制的定量理论刻画。
 
 \vspace{1pt}
 \begin{table}[h!]
@@ -58,7 +58,7 @@ NTM (2014) / Soft-Tape-RNN & 连续软加权纸带 & $O(T)$ & 理论图灵，实
 ND-Stack-RNN (DuSell \& Chiang, 2020) & 精确离散栈 DP & $O(T^3)$ \textit{(长串 OOM)} & \textbf{Type-2 (单栈 CFL)} & 精确求和 & 不可直接接长文 LLM \\
 Stack-Attention TF (ICLR 2024) & Transformer+可微栈 & $O(T^3)$ / $O(T^2)$ & \textbf{Type-2 (单栈 CFL)} & 软栈加权 & 需从头训练注意力 \\
 传统 REINFORCE / 无归并 SMC-PTM & 离散采样纸带 & $O(KT)$ & Type-1 / 读写纸带 & 高方差 / 克隆挤占束位 & 零边际死锁（$\Delta\mathcal{L}_0=0$） \\
-\textbf{State-Merged RB-PTM (Ours)} & \textbf{精确离散读写纸带+解析 $|Q|$} & \textbf{$O(KT)$ 线性} & \textbf{超越 CFL (验证 Type-1)} & \textbf{精确等价类归并（定理 1）} & \textbf{0.011\% KV-Pointer 零遗忘} \\
+\textbf{State-Merged RB-PTM (Ours)} & \textbf{精确离散读写纸带+解析 $|Q|$} & \textbf{$O(KT)$ 线性} & \textbf{超越 CFL (验证 Type-1)} & \textbf{假设重组归并（定理 1）} & \textbf{0.011\% KV-Pointer 零遗忘} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -148,6 +148,8 @@ StreamingLLM-W4 \textit{(Zero-Shot 基线)} & 0 (0\%) & 81.7 & 1.000 & 0.875 & 0
 \section*{\normalsize 四、核验核心参考文献（Verified Key References）}
 {\footnotesize
 \begin{itemize}
+  \item Doucet, A., de Freitas, N., Murphy, K., \& Russell, S. (2000). \textit{Rao-Blackwellised Particle Filtering for Dynamic Bayesian Networks}. UAI 2000.
+  \item Huang, L., \& Sagae, K. (2010). \textit{Dynamic Programming for Linear-Time Incremental Parsing}. ACL 2010.
   \item Maddison, C. J., Lawson, D., Tucker, G., Heess, N., Norouzi, M., Mnih, A., Doucet, A., \& Teh, Y. W. (2017). \textit{Filtering Variational Objectives}. NeurIPS 2017.
   \item DuSell, B., \& Chiang, D. (2020). \textit{Learning Context-free Languages with Nondeterministic Stack RNNs}. CoNLL 2020.
   \item Delétang, G., Ruoss, A., Grau-Moya, J., Genewein, T., Wenliang, L. K., Catt, E., Cundy, C., Hutter, M., Legg, S., Veness, J., \& Ortega, P. A. (2023). \textit{Neural Networks and the Chomsky Hierarchy}. ICLR 2023 (Oral).
