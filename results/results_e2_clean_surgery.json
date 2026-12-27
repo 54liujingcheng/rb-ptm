@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "steps": 1600,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "out": "/root/neural_ptm_exp/results_e2_clean_surgery.json"
+  },
+  "params": 315016,
+  "all_seeds_summary": {
+    "ood_base_agr": {
+      "mean": 0.89164,
+      "std": 0.21042628733121724,
+      "median": 0.9958,
+      "iqr": 0.0,
+      "min": 0.4708,
+      "max": 1.0,
+      "raw": [
+        0.4708,
+        0.9958,
+        0.9958,
+        1.0,
+        0.9958
+      ]
+    },
+    "ood_ptr_s0": {
+      "mean": 0.78904,
+      "std": 0.39454686717803245,
+      "median": 0.9841,
+      "iqr": 0.011800000000000033,
+      "min": 0.0,
+      "max": 0.9915,
+      "raw": [
+        0.0,
+        0.9789,
+        0.9841,
+        0.9907,
+        0.9915
+      ]
+    },
+    "null_ptr_agr": {
+      "mean": 0.48250000000000004,
+      "std": 0.015233384390869938,
+      "median": 0.4792,
+      "iqr": 0.029200000000000004,
+      "min": 0.4625,
+      "max": 0.5,
+      "raw": [
+        0.5,
+        0.4792,
+        0.4625,
+        0.5,
+        0.4708
+      ]
+    },
+    "pure_num_flip": {
+      "mean": 0.99488,
+      "std": 0.003231346468579315,
+      "median": 0.9958,
+      "iqr": 0.0041999999999999815,
+      "min": 0.9912,
+      "max": 1.0,
+      "raw": [
+        0.9912,
+        0.9916,
+        0.9958,
+        0.9958,
+        1.0
+      ]
+    },
+    "pure_num_obj_sem_keep": {
+      "mean": 1.0,
+      "std": 0.0,
+      "median": 1.0,
+      "iqr": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "raw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "pure_cls_flip": {
+      "mean": 0.99236,
+      "std": 0.0041345374590152015,
+      "median": 0.9916,
+      "iqr": 0.00040000000000006697,
+      "min": 0.9874,
+      "max": 1.0,
+      "raw": [
+        0.9912,
+        0.9874,
+        0.9916,
+        1.0,
+        0.9916
+      ]
+    },
+    "pure_cls_num_keep": {
+      "mean": 0.99236,
+      "std": 0.0031683434157300473,
+      "median": 0.9916,
+      "iqr": 0.0046000000000000485,
+      "min": 0.9874,
+      "max": 0.9958,
+      "raw": [
+        0.9912,
+        0.9916,
+        0.9958,
+        0.9958,
+        0.9874
+      ]
+    },
+    "cross_dist_flip": {
+      "mean": 0.53584,
+      "std": 0.04191026604544524,
+      "median": 0.5439,
+      "iqr": 0.06059999999999999,
+      "min": 0.4895,
+      "max": 0.6018,
+      "raw": [
+        0.6018,
+        0.5439,
+        0.4895,
+        0.4917,
+        0.5523
+      ]
+    }
+  },
+  "converged_subset_count": 4,
+  "converged_subset_summary": {
+    "ood_base_agr": {
+      "mean": 0.99685,
+      "std": 0.001818653347947313,
+      "median": 0.9958,
+      "iqr": 0.0010499999999999954,
+      "min": 0.9958,
+      "max": 1.0,
+      "raw": [
+        0.9958,
+        0.9958,
+        1.0,
+        0.9958
+      ]
+    },
+    "ood_ptr_s0": {
+      "mean": 0.9863,
+      "std": 0.005147815070493523,
+      "median": 0.9874,
+      "iqr": 0.008099999999999996,
+      "min": 0.9789,
+      "max": 0.9915,
+      "raw": [
+        0.9789,
+        0.9841,
+        0.9907,
+        0.9915
+      ]
+    },
+    "null_ptr_agr": {
+      "mean": 0.478125,
+      "std": 0.01394155210154163,
+      "median": 0.475,
+      "iqr": 0.015674999999999994,
+      "min": 0.4625,
+      "max": 0.5,
+      "raw": [
+        0.4792,
+        0.4625,
+        0.5,
+        0.4708
+      ]
+    },
+    "pure_num_flip": {
+      "mean": 0.9958,
+      "std": 0.0029698484809834867,
+      "median": 0.9958,
+      "iqr": 0.0020999999999999908,
+      "min": 0.9916,
+      "max": 1.0,
+      "raw": [
+        0.9916,
+        0.9958,
+        0.9958,
+        1.0
+      ]
+    },
+    "pure_num_obj_sem_keep": {
+      "mean": 1.0,
+      "std": 0.0,
+      "median": 1.0,
+      "iqr": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "raw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "pure_cls_flip": {
+      "mean": 0.99265,
+      "std": 0.004576843890717687,
+      "median": 0.9916,
+      "iqr": 0.003149999999999986,
+      "min": 0.9874,
+      "max": 1.0,
+      "raw": [
+        0.9874,
+        0.9916,
+        1.0,
+        0.9916
+      ]
+    },
+    "pure_cls_num_keep": {
+      "mean": 0.99265,
+      "std": 0.0034824560298731544,
+      "median": 0.9937,
+      "iqr": 0.005249999999999977,
+      "min": 0.9874,
+      "max": 0.9958,
+      "raw": [
+        0.9916,
+        0.9958,
+        0.9958,
+        0.9874
+      ]
+    },
+    "cross_dist_flip": {
+      "mean": 0.51935,
+      "std": 0.02891344842802395,
+      "median": 0.5178,
+      "iqr": 0.05485000000000001,
+      "min": 0.4895,
+      "max": 0.5523,
+      "raw": [
+        0.5439,
+        0.4895,
+        0.4917,
+        0.5523
+      ]
+    }
+  },
+  "runs": [
+    {
+      "total": 240,
+      "eligible": 113,
+      "ood_base_agr": 0.4708,
+      "ood_ptr_s0": 0.0,
+      "null_ptr_agr": 0.5,
+      "pure_num_flip": 0.9912,
+      "pure_num_obj_sem_keep": 1.0,
+      "pure_cls_flip": 0.9912,
+      "pure_cls_num_keep": 0.9912,
+      "cross_dist_flip": 0.6018,
+      "seed": 0,
+      "train_sec": 231.5
+    },
+    {
+      "total": 240,
+      "eligible": 239,
+      "ood_base_agr": 0.9958,
+      "ood_ptr_s0": 0.9789,
+      "null_ptr_agr": 0.4792,
+      "pure_num_flip": 0.9916,
+      "pure_num_obj_sem_keep": 1.0,
+      "pure_cls_flip": 0.9874,
+      "pure_cls_num_keep": 0.9916,
+      "cross_dist_flip": 0.5439,
+      "seed": 1,
+      "train_sec": 229.4
+    },
+    {
+      "total": 240,
+      "eligible": 239,
+      "ood_base_agr": 0.9958,
+      "ood_ptr_s0": 0.9841,
+      "null_ptr_agr": 0.4625,
+      "pure_num_flip": 0.9958,
+      "pure_num_obj_sem_keep": 1.0,
+      "pure_cls_flip": 0.9916,
+      "pure_cls_num_keep": 0.9958,
+      "cross_dist_flip": 0.4895,
+      "seed": 2,
+      "train_sec": 227.0
+    },
+    {
+      "total": 240,
+      "eligible": 240,
+      "ood_base_agr": 1.0,
+      "ood_ptr_s0": 0.9907,
+      "null_ptr_agr": 0.5,
+      "pure_num_flip": 0.9958,
+      "pure_num_obj_sem_keep": 1.0,
+      "pure_cls_flip": 1.0,
+      "pure_cls_num_keep": 0.9958,
+      "cross_dist_flip": 0.4917,
+      "seed": 3,
+      "train_sec": 226.4
+    },
+    {
+      "total": 240,
+      "eligible": 239,
+      "ood_base_agr": 0.9958,
+      "ood_ptr_s0": 0.9915,
+      "null_ptr_agr": 0.4708,
+      "pure_num_flip": 1.0,
+      "pure_num_obj_sem_keep": 1.0,
+      "pure_cls_flip": 0.9916,
+      "pure_cls_num_keep": 0.9874,
+      "cross_dist_flip": 0.5523,
+      "seed": 4,
+      "train_sec": 229.1
+    }
+  ]
+}
