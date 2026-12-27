@@ -1,5 +1,5 @@
 \documentclass[9.5pt,a4paper]{ctexart}
-\usepackage[margin=1.35cm,top=1.2cm,bottom=1.25cm]{geometry}
+\usepackage[margin=1.32cm,top=1.15cm,bottom=1.15cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -16,81 +16,66 @@
 
 \hypersetup{colorlinks=true,linkcolor=crimson,urlcolor=slatebd,citecolor=crimson}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{2.2pt}
-\setlist{nosep,leftmargin=1.3em,itemsep=1.2pt}
+\setlength{\parskip}{2.0pt}
+\setlist{nosep,leftmargin=1.25em,itemsep=1.0pt}
 \captionsetup{font=footnotesize,labelfont=bf,skip=2pt}
 
 \newtcolorbox{highlightbox}[1][]{
   colback=slatebg,colframe=crimson,boxrule=0.7pt,arc=2pt,
-  left=6pt,right=6pt,top=3.5pt,bottom=3.5pt,fonttitle=\bfseries\small,title=#1
+  left=5.5pt,right=5.5pt,top=3pt,bottom=3pt,fonttitle=\bfseries\small,title=#1
 }
 
 \begin{document}
 
 \begin{center}
-  {\Large\bfseries State-Merged Rao-Blackwellized 概率图灵机（RB-PTM）与冻结大模型零遗忘 KV-Pointer 嫁接}\\[3pt]
-  {\footnotesize\color{darkgray} 探索性研究简报（760+ 次多随机种子 RTX 4090 D 实证与两项形式化定理证明）\quad$\cdot$\quad 代码仓库：\href{https://github.com/54liujingcheng/rb-ptm}{\texttt{github.com/54liujingcheng/rb-ptm}}}
+  {\Large\bfseries State-Merged Rao-Blackwellized 概率图灵机（RB-PTM）与冻结大模型零遗忘 KV-Pointer 嫁接}\\[2pt]
+  {\footnotesize\color{darkgray} 探索性研究简报（760+ 次多随机种子 RTX 4090 D 实证与两项形式化定理证明）\quad$\cdot$\quad 公开仓库：\href{https://github.com/54liujingcheng/rb-ptm}{\texttt{github.com/54liujingcheng/rb-ptm}}}
 \end{center}
 \vspace{-4pt}
 \hrule height 0.85pt
-\vspace{4pt}
+\vspace{3.5pt}
 
-\begin{highlightbox}[一页核心摘要（Executive Summary）]
+\begin{highlightbox}[一页核心摘要：两层递进创新（先改进 PTM 推断与理论，再由理论导出 LLM 零遗忘接口）]
 \small
-\textbf{研究动机}：经典可微记忆网络（NTM / Soft-Tape）用期望状态近似多峰轨迹（$p(x\mid\mathbb{E}[\pi])\neq\mathbb{E}_\pi[p(x\mid\pi)]$），导致长程纸带弥散；精确动态规划神经栈（ND-Stack, $O(T^3)$）与 ICLR 2024 Stack-Attention 受限于 Type-2 上下文无关天花板；而现代流式大模型（StreamingLLM）裁剪 KV 窗口后会迅速遗忘长程主语依存，直接外挂连续适配器微调又会诱发严重灾难性遗忘。\\
-\textbf{核心方法}：提出 \textbf{State-Merged Differentiable Beam-FIVO RB-PTM}（在线性 $O(KT)$ 内对有限状态 $|Q|=8$ 解析边缘化，并对重复离散纸带配置执行零近似精确归并）及面向预训练大模型的 \textbf{KV-Pointer-Grafted RB-PTM}（100\% 冻结底座 LLM，仅以极轻量离散指针动态解掩码历史 KV 槽位）。\\
-\textbf{四项主要实证与理论发现}（全部多随机种子完整报告，含诚实失败边界）：
-\begin{enumerate}
-  \item \textbf{冻结 124M GPT-2 零遗忘长程修复（E4a-KV, $V=50{,}257$）}：仅训练 \textbf{14,593 参数（占 GPT-2 的 0.011\%）}，在未见真实英文词表上将 StreamingLLM-W4 的抗干扰长程主谓一致率拉升 \textbf{+40\% 至 +73\%}（\texttt{D2..D5}: $9.2\%\text{--}12.5\% \to 79.2\%/71.7\%/60.8\%/51.7\%$），且真实英文散文 PPL 从 \textbf{81.7 反降至 76.2}（零灾难性遗忘；394K 连续 MLP 适配器崩溃至 7,647.5）。
-  \item \textbf{超 CFL 分层分离与 10$\times$ 极限长度外推（E5 \& E3-B）}：仅 \textbf{2,285 参数}（比基线小 42--95$\times$），在 $L_{\text{train}}\le 24 \to L_{\text{eval}}\le 240$（10$\times$ 外推）上以 \textbf{5.8$\times$--29.5$\times$} 优势压制 RoPE-TF、Gated-DeltaNet 与 Soft-Tape；并在三大上下文有关语言（$a^nb^nc^n$、$www$、$ww^Rw$）上全面击穿 ICLR 2024 \textbf{Stack-Attention TF (217K)} 与 ICLR 2025 \textbf{Looped-TF (118K)}（$www$ 5/5 零方差 \texttt{0.146} vs \texttt{2.30}，低 \textbf{15.7$\times$}）。
-  \item \textbf{白盒四路因果指针手术与真实 Python 源码（E2 \& E4b）}：置零指针令 OOD 准确率坍塌至随机 \texttt{0.479}；单变量指针翻转实现句法数 \texttt{0.996}（语义保真 \texttt{1.000}）与语义类 \texttt{0.992}（数保真 \texttt{0.992}）完全正交控制；在 714 份 Python 3.12 标准库源码文件隔离 OOD（$D\ge 3$）上以最小参数（214K）获最优 \texttt{OOD-Deep PPL = 12.81}。
-  \item \textbf{两项严格数学定理与诚实相变边界（E7 \& E1-B）}：证明重复配置归并的零近似不变性与 Motzkin 路径折叠增益（\textbf{定理 1}），以及无锚定神经预言机归纳的零边际陷阱与 $m^{-3/2}$ Motzkin 存活壁垒（\textbf{定理 2}），定量预测并验证了无括号 Garden-Path（E1-B）中的局部吸引子截获现象。
-\end{enumerate}
+\textbf{第一层（PTM 本体的算法与理论创新）}：神经自动机长期困于三难困境——软纸带（NTM/Soft-Tape）遇歧义发生期望均值弥散；精确动态规划神经栈（ND-Stack $O(T^3)$）与 ICLR 2024 Stack-Attention 受限于 Type-2 上下文无关天花板；常规离散采样（REINFORCE/SMC）方差大且重复路径挤死正确分支。我们提出 \textbf{State-Merged Differentiable Beam-FIVO RB-PTM}（有限状态 $|Q|=8$ 解析边缘化 + 增量哈希精确重复纸带配置归并），在线性 $O(KT)$ 内打破上述三难，并证明 \textbf{Motzkin 路径折叠定理（定理 1）} 与 \textbf{神经预言机零边际死锁 / $m^{-3/2}$ 存活壁垒定理（定理 2）}。仅 \textbf{2,285 参数}即在 $L\le 24\to 240$（\textbf{10$\times$ 外推}）以 \textbf{5.8$\times$--29.5$\times$} 压制 96K--157K 基线，并在三大超 CFL 语言（$a^nb^nc^n, www, ww^Rw$）上击穿 2024 \textbf{Stack-Attention TF (217K)}（$www$ 5/5 零方差 \texttt{0.146} vs \texttt{2.30}，低 \textbf{15.7$\times$}）。\\
+\textbf{第二层（由定理 2 必然导出的大模型零遗忘落地，非随意嫁接）}：常规向冻结 LLM 残差流嫁接随机 MLP 桥接层（360K）因违反定理 2（初始边际 $\Delta\mathcal{L}_0=0$ 零梯度死锁）而失败且诱发灾难性遗忘（PPL 炸至 349--7,647）。受定理 2 指导，我们改用冻结 124M GPT-2 原生可读的\textbf{单槽 KV 解掩码接口（KV-Pointer RB-PTM，仅 14,593 参数 = 0.011\%）}，凭步 0 原生 $\Delta\mathcal{L}_0\gg 0$ 瞬间破冰：在未见真实英文词表上将 StreamingLLM-W4 长程主谓一致拉升 \textbf{+40\% 至 +73\%}（\texttt{D2..D5}: $9\%\text{--}13\%\to 52\%\text{--}79\%$），且真实英文散文 PPL 从 \textbf{81.7 反降至 76.2}（零灾难性遗忘）。此外在白盒四路因果指针手术（\texttt{0.996/0.992} 正交控制，置零跌回 \texttt{0.479}）、714 份 Python 3.12 源码（最优 OOD PPL \texttt{12.81}）及无括号 Garden-Path 边界上完成全面验证。
 \end{highlightbox}
 
 \vspace{2pt}
-\section*{\normalsize 一、核心架构与两项形式化理论（E7，完整证明见仓库 \texttt{docs/08}）}
+\section*{\normalsize 一、对概率图灵机（PTM）本身的核心方法创新与两项形式化定理（E7）}
 \small
-\textbf{1. State-Merged Beam-FIVO RB-PTM}：每步维护 $K$ 个平行离散纸带粒子 $(z_t^{(k)}, b_t^{(k)}, \tilde{w}_t^{(k)})$，其中 $z_t=(\tau_t, w_t, r_t)$ 为精确离散读写纸带与指针，有限控制状态 $q_t\in Q$（$|Q|=8$）解析维护后验信念 $b_t\in\Delta^{|Q|-1}$。扩展 $|\mathcal{A}|K$ 个候选后，按精确纸带配置等价类 $\mathcal{E}_m$ 执行归并：$\tilde{W}_m=\sum_{i\in\mathcal{E}_m}\tilde{w}_i$，$\bar{b}_m=\sum_{i\in\mathcal{E}_m}(\tilde{w}_i/\tilde{W}_m)b_i$，再行 Top-$K$ 剪枝。
+\textbf{1. 相对既有神经自动机/记忆架构的方法增量}：在标准粒子滤波变分目标（FIVO）基础上，我们构造了\textbf{双通道隐状态分解 + 精确重复配置归并}的离散读写纸带概率图灵机：（i）将有限控制状态 $q_t\in Q$（$|Q|=8$）与离散外部纸带配置 $z_t=(\tau_t, w_t, r_t)$ 分离，对 $q_t$ 在每条粒子内部作精确前向 HMM 解析边缘化（Rao-Blackwellization，消除状态采样方差）；（ii）对扩展出的 $|\mathcal{A}|K$ 个离散纸带候选，按精确配置等价类 $\mathcal{E}_m$（由 $O(1)$ 增量多项式纸带哈希与 $(w_t, r_t)$ 唯一标识）执行零近似归并：$\tilde{W}_m=\sum_{i\in\mathcal{E}_m}\tilde{w}_i$，$\bar{b}_m=\sum_{i\in\mathcal{E}_m}(\tilde{w}_i/\tilde{W}_m)b_i$，再执行 Top-$K$ 剪枝，保证全部 $K$ 个束槽严格存储互异的离散纸带假说。
 
-\textbf{2. 定理 1（重复配置归并的零近似不变性与 Motzkin 路径折叠）}：\emph{（a）上述归并算子严格保持单步边际似然 $\hat{Z}_t/\hat{Z}_{t-1}$ 与联合后验 $P(z_t,q_t\mid x_{1:t},\mathcal{B}_{t-1})$ 100\% 不变（对线性于 $b_t$ 的马尔可夫动作核保持全序列不变；对非线性神经网络 \texttt{act\_net}$(b_t)$ 等价于精确一阶矩整合）；（b）Top-$K$ 留存质量严格占优 $S_K^{\text{merge}}\ge S_K^{\text{raw}}$（存在重复且 $M_+>K$ 时严格大于）；（c）在三动作均匀栈上，无归并 Top-$K$ 在目标栈配置 $[S_0]$ 上至多留存 $K\cdot 3^{-m}$（指数衰减），而状态归并将全部 $M_m$ 条等价 Motzkin 路径折叠进单个规范粒子，留存质量 $M_m\cdot 3^{-m}\sim\sqrt{\frac{3}{4\pi}}m^{-3/2}$，带来指数级 $\Omega(3^m/(Km^{3/2}))$ 留存优势。}
+\vspace{1pt}
+\begin{table}[h!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{神经记忆 / 概率自动机范式} & \textbf{纸带与寻址形态} & \textbf{时间复杂度} & \textbf{乔姆斯基上限} & \textbf{多峰歧义处理} & \textbf{冻结 LLM 零遗忘接入} \\
+\midrule
+NTM (2014) / Soft-Tape-RNN & 连续软加权纸带 & $O(T)$ & 理论图灵，实测漂移 & 期望平均（Jensen 弥散） & 需连续投影，易遗忘 \\
+ND-Stack-RNN (DuSell \& Chiang, 2020) & 精确离散栈 DP & $O(T^3)$ \textit{(长串 OOM)} & \textbf{Type-2 (单栈 CFL)} & 精确求和 & 不可直接接长文 LLM \\
+Stack-Attention TF (ICLR 2024) & Transformer+可微栈 & $O(T^3)$ / $O(T^2)$ & \textbf{Type-2 (单栈 CFL)} & 软栈加权 & 需从头训练注意力 \\
+传统 REINFORCE / 无归并 SMC-PTM & 离散采样纸带 & $O(KT)$ & Type-1 / 读写纸带 & 高方差 / 克隆挤占束位 & 零边际死锁（$\Delta\mathcal{L}_0=0$） \\
+\textbf{State-Merged RB-PTM (Ours)} & \textbf{精确离散读写纸带+解析 $|Q|$} & \textbf{$O(KT)$ 线性} & \textbf{超越 CFL (验证 Type-1)} & \textbf{精确等价类归并（定理 1）} & \textbf{0.011\% KV-Pointer 零遗忘} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\vspace{-4pt}
+
+\textbf{2. 定理 1（重复配置归并的零近似不变性与 Motzkin 路径折叠，完整证明见仓库 \texttt{docs/08}）}：\emph{（a）上述归并算子严格保持单步边际似然 $\hat{Z}_t/\hat{Z}_{t-1}$ 与联合后验 $P(z_t,q_t\mid x_{1:t},\mathcal{B}_{t-1})$ 100\% 不变（对线性于 $b_t$ 的马尔可夫动作核保持全序列不变；对非线性神经网络 \texttt{act\_net}$(b_t)$ 等价于精确一阶矩整合）；（b）Top-$K$ 留存质量严格占优 $S_K^{\text{merge}}\ge S_K^{\text{raw}}$（存在重复且 $M_+>K$ 时严格大于）；（c）在三动作均匀栈上，无归并 Top-$K$ 在目标栈配置 $[S_0]$ 上至多留存 $K\cdot 3^{-m}$（指数衰减），而状态归并将全部 $M_m$ 条等价 Motzkin 路径折叠进单个规范粒子，留存质量 $M_m\cdot 3^{-m}\sim\sqrt{\frac{3}{4\pi}}m^{-3/2}$，带来指数级 $\Omega(3^m/(Km^{3/2}))$ 留存优势。}
 
 \textbf{3. 定理 2（零样本边际条件、Motzkin 存活壁垒与局部吸引子截获）}：\emph{设神经预言机在目标词 $x_t$ 上指向长程主语 $S_0$（事件 $A_t$，先验 $p_0$）相对非 $S_0$ 的对数似然优势为 $\Delta\mathcal{L}_t(\psi)$。则精确后验权重 $q_t=\sigma(\operatorname{logit}(p_0)+\Delta\mathcal{L}_t)$，且精确策略梯度满足：}
 \vspace{-4pt}
 $$\frac{\partial \mathcal{L}}{\partial u} = (q_t - p_0)\frac{\partial \operatorname{logit}(p_0)}{\partial u} = \frac{p_0(1-p_0)(e^{\Delta\mathcal{L}_t}-1)}{p_0 e^{\Delta\mathcal{L}_t}+1-p_0}\frac{\partial \operatorname{logit}(p_0)}{\partial u}.$$
 \vspace{-6pt}
-\emph{推论：（i）$\Delta\mathcal{L}_t=0$ 为严格零梯度死锁驻点（解释为何直接向冻结 LLM 嫁接随机初始化 MLP 必然失败，而原生 KV 槽解掩码因步 0 即有 $\Delta\mathcal{L}_0\gg 0$ 瞬间破冰）；（ii）无闭合提示符的三动作均匀栈上 $S_0$ 经 $m$ 步干扰的精确存活概率为 $p_0^{\text{unmasked}}(m)=M_m/3^{m+1}$、屏蔽空栈非法 \texttt{POP} 后为 $p_0^{\text{legal}}(m)=M_m/(2\cdot 3^m)=\Theta(m^{-3/2})$，给出样本复杂度下界 $\Omega(N_{\text{lex}}m^{3/2}/(e^\Delta-1))$；（iii）当存在跨度更近、增益更高的局部依存（如 E1-B 中 $m_{\text{near}}=2, \Delta_{\text{near}}\approx 3.5\text{ nats}$ vs $m_{\text{far}}=4, \Delta_{\text{far}}\le\ln 2$），近程吸引子梯度占 $>60\times$ 分子优势（后验增量比 $\approx 14\times$），导致单栈被局部依存截获。}
+\emph{推论：（i）$\Delta\mathcal{L}_t=0$ 为严格零梯度死锁驻点——这从理论上解释了为何向冻结 LLM 嫁接随机初始化 MLP 必然死锁，并直接导出采用原生可读的 KV 槽解掩码接口（步 0 即获 $\Delta\mathcal{L}_0\gg 0$）；（ii）无闭合提示符的三动作均匀栈上 $S_0$ 经 $m$ 步干扰的精确存活概率为 $p_0^{\text{unmasked}}(m)=M_m/3^{m+1}$、屏蔽空栈非法 \texttt{POP} 后为 $p_0^{\text{legal}}(m)=M_m/(2\cdot 3^m)=\Theta(m^{-3/2})$，给出样本复杂度下界 $\Omega(N_{\text{lex}}m^{3/2}/(e^\Delta-1))$；（iii）当存在跨度更近、增益更高的局部依存（如 E1-B 中 $m_{\text{near}}=2, \Delta_{\text{near}}\approx 3.5\text{ nats}$ vs $m_{\text{far}}=4, \Delta_{\text{far}}\le\ln 2$），近程吸引子梯度占 $>60\times$ 分子优势（后验增量比 $\approx 14\times$），导致单栈被局部依存截获。}
 
 \newpage
-\section*{\normalsize 二、核心实证结果（冻结 124M GPT-2、真实代码、超 CFL、10$\times$ 外推与因果手术）}
+\section*{\normalsize 二、核心实证结果（超 CFL 与 10$\times$ 外推、白盒因果手术、冻结 124M GPT-2 与真实代码）}
 
-\textbf{2.1 冻结 124M GPT-2 零遗忘验证（E4a-KV）与 714 份 Python 3.12 标准库源码（E4b）}：不改动 124M 冻结 GPT-2 任何权重，仅在顶层 8 层自注意力掩码中解掩码 1 个真实主语 KV 槽，即可将 \texttt{D=4} 对抗句零样本准确率在第 0 步从 \texttt{5.0\%} 抬升至 \texttt{87.5\%}（原生 $\Delta\mathcal{L}_0 \gg 0$）。据此构建仅 \textbf{14,593（0.011\%）} 参数的 \texttt{KV-Pointer RB-PTM}（3 seeds），并在 714 份 Python 3.12 标准库源码（70/30 文件严格隔离，$V=512$，5 seeds）上评测深层嵌套 OOD（$D\le 2 \to D\ge 3$）：
-
-\vspace{2pt}
-\begin{table}[h!]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccc}
-\toprule
-\textbf{E4a：124M 冻结 GPT-2 ($V=50{,}257$)} & \textbf{可训练参数} & \textbf{真实散文 PPL $\downarrow$} & \textbf{D0 (ID)} & \textbf{D1 (ID)} & \textbf{D2} & \textbf{D3 (OOD)} & \textbf{D4 / D5 (OOD)} \\
-\midrule
-GPT-2 Full-Attn \textit{(全注意力上界)} & 0 (0\%) & 61.4 & 1.000 & 1.000 & 1.000 & 0.992 & 1.000 / 0.958 \\
-StreamingLLM-W4 \textit{(Zero-Shot 基线)} & 0 (0\%) & 81.7 & 1.000 & 0.875 & 0.092 & 0.092 & 0.100 / 0.125 \\
-+ Continuous MLP Adapter & 394K (0.32\%) & 7,647.5 \textit{(遗忘崩溃)} & 0.975 & 0.883 & 0.283 & 0.317 & 0.242 / 0.317 \\
-+ Random-MLP RB-PTM \textit{($\Delta\mathcal{L}_0=0$)} & 360K (0.29\%) & 349.2 \textit{(退化)} & 0.975 & 0.833 & 0.242 & 0.242 & 0.217 / 0.317 \\
-\textbf{+ KV-Pointer RB-PTM (Ours, 3-seed)} & \textbf{14.6K (0.011\%)} & \textbf{76.2 (零遗忘且反降!)} & \textbf{1.000} & \textbf{0.908} & \textbf{0.792} & \textbf{0.717} & \textbf{0.608 / 0.517} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-\vspace{-6pt}
-\begin{figure}[h!]
-  \centering
-  \includegraphics[width=0.99\textwidth]{../figures/fig_adv2_p1_real_gpt2_python.png}
-  \caption{\textbf{E4a 冻结 124M GPT-2 与 E4b Python 3.12 源码实证}。(a) 0.011\% 参数 KV-Pointer 在未见真实英文词表上拉升 +40\%--73\%；(b) 真实散文 PPL 反降至 76.2，优于连续适配器 100$\times$；(c) 714 份真实 Python 源码 OOD，最小参数 Oracle-RB (214K) 获最低 OOD-Deep PPL (12.81)。}
-\end{figure}
-\vspace{-4pt}
-
-\textbf{2.2 超 CFL 分层分离（E5 vs 2024 Stack-Attention）、10$\times$ 外推（E3-B）与白盒因果手术（E2）}：
+\textbf{2.1 PTM 本体能力验证：超 CFL 分层分离（E5 vs 2024 Stack-Attention）、10$\times$ 外推（E3-B）与白盒因果手术（E2）}：
 \vspace{2pt}
 \begin{table}[h!]
 \centering
@@ -113,7 +98,33 @@ E3-B: Cross-Serial NL \textit{(10$\times$ $L\le 240$)} & 3.6527 & --- & 4.1009 &
 \begin{figure}[h!]
   \centering
   \includegraphics[width=0.99\textwidth]{../figures/fig_adv1_p0_surgery_extrapolation.png}
-  \caption{\textbf{P0 因果手术、稳定性审计与 10$\times$ 极限外推}。(a) E2 四路单变量手术证伪混杂，证实离散指针正交控制句法数 (\texttt{0.996}, 语义保真 \texttt{1.000}) 与语义类 (\texttt{0.992}, 数保真 \texttt{0.992})，置零即跌回随机 \texttt{0.479}；(b) E3-A 10 种子审计诚实报告 50\% 双模态收敛率；(c) E3-B 2.3K 参数 10$\times$ 外推压制全部基线 5.8$\times$--29.5$\times$。}
+  \caption{\textbf{PTM 本体机制验证（E2 因果手术、E3-A 稳定性审计与 E3-B 10$\times$ 极限外推）}。(a) E2 四路单变量手术证伪混杂，证实离散指针正交控制句法数 (\texttt{0.996}, 语义保真 \texttt{1.000}) 与语义类 (\texttt{0.992}, 数保真 \texttt{0.992})，置零即跌回随机 \texttt{0.479}；(b) E3-A 10 种子审计诚实报告 50\% 双模态收敛率；(c) E3-B 2.3K 参数 10$\times$ 外推压制全部基线 5.8$\times$--29.5$\times$。}
+\end{figure}
+\vspace{-3pt}
+
+\textbf{2.2 定理 2 指导下的真实大模型与真实代码验证（E4a-KV 冻结 124M GPT-2 \& E4b 714 份 Python 3.12 源码）}：不改动 124M 冻结 GPT-2 任何权重，仅在顶层 8 层自注意力掩码中解掩码 1 个真实主语 KV 槽，即可将 \texttt{D=4} 对抗句零样本准确率在第 0 步从 \texttt{5.0\%} 抬升至 \texttt{87.5\%}（原生 $\Delta\mathcal{L}_0 \gg 0$）。据此构建仅 \textbf{14,593（0.011\%）} 参数的 \texttt{KV-Pointer RB-PTM}（3 seeds），并在 714 份 Python 3.12 标准库源码（70/30 文件严格隔离，$V=512$，5 seeds）上评测深层嵌套 OOD（$D\le 2 \to D\ge 3$）：
+
+\vspace{2pt}
+\begin{table}[h!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{E4a：124M 冻结 GPT-2 ($V=50{,}257$)} & \textbf{可训练参数} & \textbf{真实散文 PPL $\downarrow$} & \textbf{D0 (ID)} & \textbf{D1 (ID)} & \textbf{D2} & \textbf{D3 (OOD)} & \textbf{D4 / D5 (OOD)} \\
+\midrule
+GPT-2 Full-Attn \textit{(全注意力上界)} & 0 (0\%) & 61.4 & 1.000 & 1.000 & 1.000 & 0.992 & 1.000 / 0.958 \\
+StreamingLLM-W4 \textit{(Zero-Shot 基线)} & 0 (0\%) & 81.7 & 1.000 & 0.875 & 0.092 & 0.092 & 0.100 / 0.125 \\
++ Continuous MLP Adapter & 394K (0.32\%) & 7,647.5 \textit{(遗忘崩溃)} & 0.975 & 0.883 & 0.283 & 0.317 & 0.242 / 0.317 \\
++ Random-MLP RB-PTM \textit{(定理 2: $\Delta\mathcal{L}_0=0$)} & 360K (0.29\%) & 349.2 \textit{(退化)} & 0.975 & 0.833 & 0.242 & 0.242 & 0.217 / 0.317 \\
+\textbf{+ KV-Pointer RB-PTM (Ours, 3-seed)} & \textbf{14.6K (0.011\%)} & \textbf{76.2 (零遗忘且反降!)} & \textbf{1.000} & \textbf{0.908} & \textbf{0.792} & \textbf{0.717} & \textbf{0.608 / 0.517} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\vspace{-6pt}
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.99\textwidth]{../figures/fig_adv2_p1_real_gpt2_python.png}
+  \caption{\textbf{E4a 冻结 124M GPT-2 与 E4b Python 3.12 源码实证}。(a) 0.011\% 参数 KV-Pointer 在未见真实英文词表上拉升 +40\%--73\%；(b) 真实散文 PPL 反降至 76.2，优于连续适配器 100$\times$；(c) 714 份真实 Python 源码 OOD，最小参数 Oracle-RB (214K) 获最低 OOD-Deep PPL (12.81)。}
 \end{figure}
 
 \newpage
