@@ -1,0 +1,2275 @@
+{
+  "meta": {
+    "models": [
+      "qwen25_3b",
+      "llama31_8b"
+    ],
+    "n_train": 320,
+    "n_wt_train": 32,
+    "epochs": 6,
+    "n_blimp": 300,
+    "n_wt_chunks": 32,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "out": "/root/rbptm_a100/results/results_a100_exp5b_tapekv2_blimp6.json"
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "models": {
+    "qwen25_3b": {
+      "model_path": "/public/huggingface-models/Qwen/Qwen2.5-3B",
+      "total_params": 3085938688,
+      "kv_budget": 9,
+      "methods": {
+        "tapekv2_sva_only_h1": {
+          "trainable_params": 35073,
+          "trainable_pct": 0.00114,
+          "wikitext103_ppl": {
+            "mean": 69.69333333333334,
+            "std": 1.5350642404219466,
+            "median": 70.08,
+            "iqr": 1.8499999999999943,
+            "min": 67.65,
+            "max": 71.35,
+            "raw": [
+              70.08,
+              67.65,
+              71.35
+            ]
+          },
+          "sva": {
+            "D0": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D2": {
+              "mean": 0.9305333333333333,
+              "std": 0.003912657522565551,
+              "median": 0.9333,
+              "iqr": 0.004149999999999987,
+              "min": 0.925,
+              "max": 0.9333,
+              "raw": [
+                0.9333,
+                0.9333,
+                0.925
+              ]
+            },
+            "D3": {
+              "mean": 0.8805333333333333,
+              "std": 0.003912657522565551,
+              "median": 0.8833,
+              "iqr": 0.004149999999999987,
+              "min": 0.875,
+              "max": 0.8833,
+              "raw": [
+                0.8833,
+                0.8833,
+                0.875
+              ]
+            },
+            "D4": {
+              "mean": 0.7667,
+              "std": 0.0,
+              "median": 0.7667,
+              "iqr": 0.0,
+              "min": 0.7667,
+              "max": 0.7667,
+              "raw": [
+                0.7667,
+                0.7667,
+                0.7667
+              ]
+            },
+            "D5": {
+              "mean": 0.7167,
+              "std": 0.0,
+              "median": 0.7167,
+              "iqr": 0.0,
+              "min": 0.7167,
+              "max": 0.7167,
+              "raw": [
+                0.7167,
+                0.7167,
+                0.7167
+              ]
+            }
+          },
+          "blimp_avg6": {
+            "mean": 0.8790999999999999,
+            "std": 0.004257542327055216,
+            "median": 0.8806,
+            "iqr": 0.005049999999999999,
+            "min": 0.8733,
+            "max": 0.8834,
+            "raw": [
+              0.8806,
+              0.8834,
+              0.8733
+            ]
+          },
+          "blimp_6tasks": {
+            "distractor_agreement_relational_noun": {
+              "mean": 0.8633666666666667,
+              "std": 0.004714045207910321,
+              "median": 0.8667,
+              "iqr": 0.0050000000000000044,
+              "min": 0.8567,
+              "max": 0.8667,
+              "raw": [
+                0.8667,
+                0.8667,
+                0.8567
+              ]
+            },
+            "distractor_agreement_relative_clause": {
+              "mean": 0.6244666666666666,
+              "std": 0.020784021640566974,
+              "median": 0.63,
+              "iqr": 0.02499999999999991,
+              "min": 0.5967,
+              "max": 0.6467,
+              "raw": [
+                0.63,
+                0.6467,
+                0.5967
+              ]
+            },
+            "regular_plural_subject_verb_agreement_2": {
+              "mean": 0.9,
+              "std": 0.0,
+              "median": 0.9,
+              "iqr": 0.0,
+              "min": 0.9,
+              "max": 0.9,
+              "raw": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            "irregular_plural_subject_verb_agreement_2": {
+              "mean": 0.9,
+              "std": 0.0,
+              "median": 0.9,
+              "iqr": 0.0,
+              "min": 0.9,
+              "max": 0.9,
+              "raw": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            "anaphor_number_agreement": {
+              "mean": 0.9967,
+              "std": 0.0,
+              "median": 0.9967,
+              "iqr": 0.0,
+              "min": 0.9967,
+              "max": 0.9967,
+              "raw": [
+                0.9967,
+                0.9967,
+                0.9967
+              ]
+            },
+            "anaphor_gender_agreement": {
+              "mean": 0.9899999999999999,
+              "std": 1.1102230246251565e-16,
+              "median": 0.99,
+              "iqr": 0.0,
+              "min": 0.99,
+              "max": 0.99,
+              "raw": [
+                0.99,
+                0.99,
+                0.99
+              ]
+            }
+          },
+          "runs": [
+            {
+              "seed": 0,
+              "wikitext103_ppl": 70.08,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9333,
+                "D3": 0.8833,
+                "D4": 0.7667,
+                "D5": 0.7167
+              },
+              "blimp_avg6": 0.8806,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8667,
+                "distractor_agreement_relative_clause": 0.63,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            },
+            {
+              "seed": 1,
+              "wikitext103_ppl": 67.65,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9333,
+                "D3": 0.8833,
+                "D4": 0.7667,
+                "D5": 0.7167
+              },
+              "blimp_avg6": 0.8834,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8667,
+                "distractor_agreement_relative_clause": 0.6467,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            },
+            {
+              "seed": 2,
+              "wikitext103_ppl": 71.35,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.925,
+                "D3": 0.875,
+                "D4": 0.7667,
+                "D5": 0.7167
+              },
+              "blimp_avg6": 0.8733,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8567,
+                "distractor_agreement_relative_clause": 0.5967,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            }
+          ]
+        },
+        "tapekv2_sva_only_h4": {
+          "trainable_params": 35073,
+          "trainable_pct": 0.00114,
+          "wikitext103_ppl": {
+            "mean": 61.93333333333334,
+            "std": 1.888850326403751,
+            "median": 62.22,
+            "iqr": 2.299999999999997,
+            "min": 59.49,
+            "max": 64.09,
+            "raw": [
+              62.22,
+              59.49,
+              64.09
+            ]
+          },
+          "sva": {
+            "D0": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D2": {
+              "mean": 0.9889000000000001,
+              "std": 0.003959797974644701,
+              "median": 0.9917,
+              "iqr": 0.0041999999999999815,
+              "min": 0.9833,
+              "max": 0.9917,
+              "raw": [
+                0.9917,
+                0.9833,
+                0.9917
+              ]
+            },
+            "D3": {
+              "mean": 0.9639000000000001,
+              "std": 0.010396473761168588,
+              "median": 0.9667,
+              "iqr": 0.012499999999999956,
+              "min": 0.95,
+              "max": 0.975,
+              "raw": [
+                0.95,
+                0.9667,
+                0.975
+              ]
+            },
+            "D4": {
+              "mean": 0.8916666666666666,
+              "std": 0.029633577051866162,
+              "median": 0.875,
+              "iqr": 0.033299999999999996,
+              "min": 0.8667,
+              "max": 0.9333,
+              "raw": [
+                0.8667,
+                0.875,
+                0.9333
+              ]
+            },
+            "D5": {
+              "mean": 0.8028,
+              "std": 0.04373884619724971,
+              "median": 0.825,
+              "iqr": 0.050000000000000044,
+              "min": 0.7417,
+              "max": 0.8417,
+              "raw": [
+                0.7417,
+                0.825,
+                0.8417
+              ]
+            }
+          },
+          "blimp_avg6": {
+            "mean": 0.8909333333333334,
+            "std": 0.0016858891488535739,
+            "median": 0.89,
+            "iqr": 0.0019000000000000128,
+            "min": 0.8895,
+            "max": 0.8933,
+            "raw": [
+              0.8895,
+              0.8933,
+              0.89
+            ]
+          },
+          "blimp_6tasks": {
+            "distractor_agreement_relational_noun": {
+              "mean": 0.8788999999999999,
+              "std": 0.009543933500746251,
+              "median": 0.88,
+              "iqr": 0.011649999999999938,
+              "min": 0.8667,
+              "max": 0.89,
+              "raw": [
+                0.8667,
+                0.89,
+                0.88
+              ]
+            },
+            "distractor_agreement_relative_clause": {
+              "mean": 0.6811000000000001,
+              "std": 0.005687413002997633,
+              "median": 0.6833,
+              "iqr": 0.006700000000000039,
+              "min": 0.6733,
+              "max": 0.6867,
+              "raw": [
+                0.6867,
+                0.6833,
+                0.6733
+              ]
+            },
+            "regular_plural_subject_verb_agreement_2": {
+              "mean": 0.9,
+              "std": 0.0,
+              "median": 0.9,
+              "iqr": 0.0,
+              "min": 0.9,
+              "max": 0.9,
+              "raw": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            "irregular_plural_subject_verb_agreement_2": {
+              "mean": 0.8988999999999999,
+              "std": 0.0015556349186103902,
+              "median": 0.9,
+              "iqr": 0.0016500000000000403,
+              "min": 0.8967,
+              "max": 0.9,
+              "raw": [
+                0.8967,
+                0.9,
+                0.9
+              ]
+            },
+            "anaphor_number_agreement": {
+              "mean": 0.9967,
+              "std": 0.0,
+              "median": 0.9967,
+              "iqr": 0.0,
+              "min": 0.9967,
+              "max": 0.9967,
+              "raw": [
+                0.9967,
+                0.9967,
+                0.9967
+              ]
+            },
+            "anaphor_gender_agreement": {
+              "mean": 0.9899999999999999,
+              "std": 1.1102230246251565e-16,
+              "median": 0.99,
+              "iqr": 0.0,
+              "min": 0.99,
+              "max": 0.99,
+              "raw": [
+                0.99,
+                0.99,
+                0.99
+              ]
+            }
+          },
+          "runs": [
+            {
+              "seed": 0,
+              "wikitext103_ppl": 62.22,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9917,
+                "D3": 0.95,
+                "D4": 0.8667,
+                "D5": 0.7417
+              },
+              "blimp_avg6": 0.8895,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8667,
+                "distractor_agreement_relative_clause": 0.6867,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.8967,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            },
+            {
+              "seed": 1,
+              "wikitext103_ppl": 59.49,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9833,
+                "D3": 0.9667,
+                "D4": 0.875,
+                "D5": 0.825
+              },
+              "blimp_avg6": 0.8933,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.89,
+                "distractor_agreement_relative_clause": 0.6833,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            },
+            {
+              "seed": 2,
+              "wikitext103_ppl": 64.09,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9917,
+                "D3": 0.975,
+                "D4": 0.9333,
+                "D5": 0.8417
+              },
+              "blimp_avg6": 0.89,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.88,
+                "distractor_agreement_relative_clause": 0.6733,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            }
+          ]
+        },
+        "tapekv2_sva_plus_wt_h1": {
+          "trainable_params": 35073,
+          "trainable_pct": 0.00114,
+          "wikitext103_ppl": {
+            "mean": 56.096666666666664,
+            "std": 2.0800854683294996,
+            "median": 55.87,
+            "iqr": 2.5400000000000063,
+            "min": 53.67,
+            "max": 58.75,
+            "raw": [
+              53.67,
+              58.75,
+              55.87
+            ]
+          },
+          "sva": {
+            "D0": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D1": {
+              "mean": 0.9944333333333333,
+              "std": 0.00787245549721025,
+              "median": 1.0,
+              "iqr": 0.00835000000000008,
+              "min": 0.9833,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                0.9833,
+                1.0
+              ]
+            },
+            "D2": {
+              "mean": 0.9361,
+              "std": 0.003959797974644648,
+              "median": 0.9333,
+              "iqr": 0.0041999999999999815,
+              "min": 0.9333,
+              "max": 0.9417,
+              "raw": [
+                0.9333,
+                0.9333,
+                0.9417
+              ]
+            },
+            "D3": {
+              "mean": 0.8860999999999999,
+              "std": 0.003959797974644701,
+              "median": 0.8833,
+              "iqr": 0.0041999999999999815,
+              "min": 0.8833,
+              "max": 0.8917,
+              "raw": [
+                0.8833,
+                0.8917,
+                0.8833
+              ]
+            },
+            "D4": {
+              "mean": 0.7694666666666667,
+              "std": 0.003912657522565551,
+              "median": 0.7667,
+              "iqr": 0.004149999999999987,
+              "min": 0.7667,
+              "max": 0.775,
+              "raw": [
+                0.7667,
+                0.7667,
+                0.775
+              ]
+            },
+            "D5": {
+              "mean": 0.7222333333333334,
+              "std": 0.007825315045131101,
+              "median": 0.7167,
+              "iqr": 0.008299999999999974,
+              "min": 0.7167,
+              "max": 0.7333,
+              "raw": [
+                0.7167,
+                0.7167,
+                0.7333
+              ]
+            }
+          },
+          "blimp_avg6": {
+            "mean": 0.8837333333333334,
+            "std": 0.0007039570693980673,
+            "median": 0.8839,
+            "iqr": 0.0008499999999999064,
+            "min": 0.8828,
+            "max": 0.8845,
+            "raw": [
+              0.8828,
+              0.8839,
+              0.8845
+            ]
+          },
+          "blimp_6tasks": {
+            "distractor_agreement_relational_noun": {
+              "mean": 0.8733666666666666,
+              "std": 0.004714045207910321,
+              "median": 0.8767,
+              "iqr": 0.0050000000000000044,
+              "min": 0.8667,
+              "max": 0.8767,
+              "raw": [
+                0.8767,
+                0.8767,
+                0.8667
+              ]
+            },
+            "distractor_agreement_relative_clause": {
+              "mean": 0.6444666666666666,
+              "std": 0.00875455437028188,
+              "median": 0.64,
+              "iqr": 0.010000000000000009,
+              "min": 0.6367,
+              "max": 0.6567,
+              "raw": [
+                0.6367,
+                0.64,
+                0.6567
+              ]
+            },
+            "regular_plural_subject_verb_agreement_2": {
+              "mean": 0.9,
+              "std": 0.0,
+              "median": 0.9,
+              "iqr": 0.0,
+              "min": 0.9,
+              "max": 0.9,
+              "raw": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            "irregular_plural_subject_verb_agreement_2": {
+              "mean": 0.8978,
+              "std": 0.0015556349186103904,
+              "median": 0.8967,
+              "iqr": 0.0016499999999999293,
+              "min": 0.8967,
+              "max": 0.9,
+              "raw": [
+                0.8967,
+                0.9,
+                0.8967
+              ]
+            },
+            "anaphor_number_agreement": {
+              "mean": 0.9967,
+              "std": 0.0,
+              "median": 0.9967,
+              "iqr": 0.0,
+              "min": 0.9967,
+              "max": 0.9967,
+              "raw": [
+                0.9967,
+                0.9967,
+                0.9967
+              ]
+            },
+            "anaphor_gender_agreement": {
+              "mean": 0.9899999999999999,
+              "std": 1.1102230246251565e-16,
+              "median": 0.99,
+              "iqr": 0.0,
+              "min": 0.99,
+              "max": 0.99,
+              "raw": [
+                0.99,
+                0.99,
+                0.99
+              ]
+            }
+          },
+          "runs": [
+            {
+              "seed": 0,
+              "wikitext103_ppl": 53.67,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9333,
+                "D3": 0.8833,
+                "D4": 0.7667,
+                "D5": 0.7167
+              },
+              "blimp_avg6": 0.8828,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8767,
+                "distractor_agreement_relative_clause": 0.6367,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.8967,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            },
+            {
+              "seed": 1,
+              "wikitext103_ppl": 58.75,
+              "sva": {
+                "D0": 1.0,
+                "D1": 0.9833,
+                "D2": 0.9333,
+                "D3": 0.8917,
+                "D4": 0.7667,
+                "D5": 0.7167
+              },
+              "blimp_avg6": 0.8839,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8767,
+                "distractor_agreement_relative_clause": 0.64,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            },
+            {
+              "seed": 2,
+              "wikitext103_ppl": 55.87,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9417,
+                "D3": 0.8833,
+                "D4": 0.775,
+                "D5": 0.7333
+              },
+              "blimp_avg6": 0.8845,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8667,
+                "distractor_agreement_relative_clause": 0.6567,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.8967,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            }
+          ]
+        },
+        "tapekv2_sva_plus_wt_h4": {
+          "trainable_params": 35073,
+          "trainable_pct": 0.00114,
+          "wikitext103_ppl": {
+            "mean": 47.826666666666675,
+            "std": 1.2696543711665098,
+            "median": 48.03,
+            "iqr": 1.5450000000000017,
+            "min": 46.18,
+            "max": 49.27,
+            "raw": [
+              46.18,
+              48.03,
+              49.27
+            ]
+          },
+          "sva": {
+            "D0": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D2": {
+              "mean": 0.9972333333333333,
+              "std": 0.003912657522565551,
+              "median": 1.0,
+              "iqr": 0.004149999999999987,
+              "min": 0.9917,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                0.9917
+              ]
+            },
+            "D3": {
+              "mean": 0.9667,
+              "std": 0.0,
+              "median": 0.9667,
+              "iqr": 0.0,
+              "min": 0.9667,
+              "max": 0.9667,
+              "raw": [
+                0.9667,
+                0.9667,
+                0.9667
+              ]
+            },
+            "D4": {
+              "mean": 0.8916666666666666,
+              "std": 0.018022640082839003,
+              "median": 0.8833,
+              "iqr": 0.020849999999999924,
+              "min": 0.875,
+              "max": 0.9167,
+              "raw": [
+                0.875,
+                0.8833,
+                0.9167
+              ]
+            },
+            "D5": {
+              "mean": 0.8389000000000001,
+              "std": 0.020792947522337166,
+              "median": 0.8333,
+              "iqr": 0.025000000000000133,
+              "min": 0.8167,
+              "max": 0.8667,
+              "raw": [
+                0.8333,
+                0.8167,
+                0.8667
+              ]
+            }
+          },
+          "blimp_avg6": {
+            "mean": 0.8916666666666666,
+            "std": 0.00300702880302503,
+            "median": 0.8911,
+            "iqr": 0.003650000000000042,
+            "min": 0.8883,
+            "max": 0.8956,
+            "raw": [
+              0.8956,
+              0.8911,
+              0.8883
+            ]
+          },
+          "blimp_6tasks": {
+            "distractor_agreement_relational_noun": {
+              "mean": 0.8833333333333333,
+              "std": 0.004714045207910321,
+              "median": 0.88,
+              "iqr": 0.0050000000000000044,
+              "min": 0.88,
+              "max": 0.89,
+              "raw": [
+                0.89,
+                0.88,
+                0.88
+              ]
+            },
+            "distractor_agreement_relative_clause": {
+              "mean": 0.6822333333333334,
+              "std": 0.012270651526666756,
+              "median": 0.6833,
+              "iqr": 0.014999999999999902,
+              "min": 0.6667,
+              "max": 0.6967,
+              "raw": [
+                0.6967,
+                0.6833,
+                0.6667
+              ]
+            },
+            "regular_plural_subject_verb_agreement_2": {
+              "mean": 0.9,
+              "std": 0.0,
+              "median": 0.9,
+              "iqr": 0.0,
+              "min": 0.9,
+              "max": 0.9,
+              "raw": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            "irregular_plural_subject_verb_agreement_2": {
+              "mean": 0.8978,
+              "std": 0.0015556349186103904,
+              "median": 0.8967,
+              "iqr": 0.0016499999999999293,
+              "min": 0.8967,
+              "max": 0.9,
+              "raw": [
+                0.9,
+                0.8967,
+                0.8967
+              ]
+            },
+            "anaphor_number_agreement": {
+              "mean": 0.9967,
+              "std": 0.0,
+              "median": 0.9967,
+              "iqr": 0.0,
+              "min": 0.9967,
+              "max": 0.9967,
+              "raw": [
+                0.9967,
+                0.9967,
+                0.9967
+              ]
+            },
+            "anaphor_gender_agreement": {
+              "mean": 0.9899999999999999,
+              "std": 1.1102230246251565e-16,
+              "median": 0.99,
+              "iqr": 0.0,
+              "min": 0.99,
+              "max": 0.99,
+              "raw": [
+                0.99,
+                0.99,
+                0.99
+              ]
+            }
+          },
+          "runs": [
+            {
+              "seed": 0,
+              "wikitext103_ppl": 46.18,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 1.0,
+                "D3": 0.9667,
+                "D4": 0.875,
+                "D5": 0.8333
+              },
+              "blimp_avg6": 0.8956,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.89,
+                "distractor_agreement_relative_clause": 0.6967,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            },
+            {
+              "seed": 1,
+              "wikitext103_ppl": 48.03,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 1.0,
+                "D3": 0.9667,
+                "D4": 0.8833,
+                "D5": 0.8167
+              },
+              "blimp_avg6": 0.8911,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.88,
+                "distractor_agreement_relative_clause": 0.6833,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.8967,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            },
+            {
+              "seed": 2,
+              "wikitext103_ppl": 49.27,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9917,
+                "D3": 0.9667,
+                "D4": 0.9167,
+                "D5": 0.8667
+              },
+              "blimp_avg6": 0.8883,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.88,
+                "distractor_agreement_relative_clause": 0.6667,
+                "regular_plural_subject_verb_agreement_2": 0.9,
+                "irregular_plural_subject_verb_agreement_2": 0.8967,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.99
+              }
+            }
+          ]
+        }
+      },
+      "whitebox_sva_seed0": {
+        "Det_Init": {
+          "count": 120,
+          "p_push": 0.0001,
+          "p_pop": 0.0,
+          "p_noop": 0.9999,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.8394,
+            0.033,
+            0.0326,
+            0.0314,
+            0.0322,
+            0.0313
+          ]
+        },
+        "Head_Subj": {
+          "count": 129,
+          "p_push": 0.9292,
+          "p_pop": 0.0,
+          "p_noop": 0.0708,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.8058,
+            0.0398,
+            0.0403,
+            0.0373,
+            0.0392,
+            0.0376
+          ]
+        },
+        "Prep": {
+          "count": 480,
+          "p_push": 0.0001,
+          "p_pop": 0.0,
+          "p_noop": 0.9999,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.3585,
+            0.1284,
+            0.1429,
+            0.116,
+            0.1327,
+            0.1215
+          ]
+        },
+        "Det_PP": {
+          "count": 480,
+          "p_push": 0.0,
+          "p_pop": 0.0,
+          "p_noop": 1.0,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.3585,
+            0.1284,
+            0.1429,
+            0.116,
+            0.1327,
+            0.1215
+          ]
+        },
+        "Distractor_Noun": {
+          "count": 630,
+          "p_push": 0.0,
+          "p_pop": 0.0,
+          "p_noop": 1.0,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.3585,
+            0.1284,
+            0.1429,
+            0.116,
+            0.1327,
+            0.1215
+          ]
+        },
+        "Main_Verb": {
+          "count": 120,
+          "p_push": 0.4753,
+          "p_pop": 0.0023,
+          "p_noop": 0.5224,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.3584,
+            0.1285,
+            0.1429,
+            0.116,
+            0.1327,
+            0.1215
+          ]
+        }
+      }
+    },
+    "llama31_8b": {
+      "model_path": "/public/huggingface-models/meta-llama/Meta-Llama-3.1-8B",
+      "total_params": 8030261248,
+      "kv_budget": 9,
+      "methods": {
+        "tapekv2_sva_only_h1": {
+          "trainable_params": 67841,
+          "trainable_pct": 0.00084,
+          "wikitext103_ppl": {
+            "mean": 76.33,
+            "std": 0.48833048918398325,
+            "median": 76.14,
+            "iqr": 0.5749999999999886,
+            "min": 75.85,
+            "max": 77.0,
+            "raw": [
+              75.85,
+              76.14,
+              77.0
+            ]
+          },
+          "sva": {
+            "D0": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D1": {
+              "mean": 0.9972333333333333,
+              "std": 0.003912657522565551,
+              "median": 1.0,
+              "iqr": 0.004149999999999987,
+              "min": 0.9917,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                0.9917
+              ]
+            },
+            "D2": {
+              "mean": 0.8861,
+              "std": 0.04429838221274751,
+              "median": 0.8833,
+              "iqr": 0.054199999999999915,
+              "min": 0.8333,
+              "max": 0.9417,
+              "raw": [
+                0.8833,
+                0.8333,
+                0.9417
+              ]
+            },
+            "D3": {
+              "mean": 0.8666666666666667,
+              "std": 0.03400709076387193,
+              "median": 0.8667,
+              "iqr": 0.041649999999999965,
+              "min": 0.825,
+              "max": 0.9083,
+              "raw": [
+                0.8667,
+                0.825,
+                0.9083
+              ]
+            },
+            "D4": {
+              "mean": 0.7639,
+              "std": 0.057841853358964926,
+              "median": 0.7667,
+              "iqr": 0.07079999999999997,
+              "min": 0.6917,
+              "max": 0.8333,
+              "raw": [
+                0.7667,
+                0.6917,
+                0.8333
+              ]
+            },
+            "D5": {
+              "mean": 0.7333,
+              "std": 0.035355339059327355,
+              "median": 0.7083,
+              "iqr": 0.03749999999999998,
+              "min": 0.7083,
+              "max": 0.7833,
+              "raw": [
+                0.7083,
+                0.7083,
+                0.7833
+              ]
+            }
+          },
+          "blimp_avg6": {
+            "mean": 0.8681666666666666,
+            "std": 0.0055823133396668174,
+            "median": 0.87,
+            "iqr": 0.006650000000000045,
+            "min": 0.8606,
+            "max": 0.8739,
+            "raw": [
+              0.87,
+              0.8739,
+              0.8606
+            ]
+          },
+          "blimp_6tasks": {
+            "distractor_agreement_relational_noun": {
+              "mean": 0.79,
+              "std": 0.016530577727351205,
+              "median": 0.8,
+              "iqr": 0.018299999999999983,
+              "min": 0.7667,
+              "max": 0.8033,
+              "raw": [
+                0.8,
+                0.8033,
+                0.7667
+              ]
+            },
+            "distractor_agreement_relative_clause": {
+              "mean": 0.6133333333333334,
+              "std": 0.015170658815255464,
+              "median": 0.6167,
+              "iqr": 0.01835000000000009,
+              "min": 0.5933,
+              "max": 0.63,
+              "raw": [
+                0.6167,
+                0.63,
+                0.5933
+              ]
+            },
+            "regular_plural_subject_verb_agreement_2": {
+              "mean": 0.9267,
+              "std": 0.0,
+              "median": 0.9267,
+              "iqr": 0.0,
+              "min": 0.9267,
+              "max": 0.9267,
+              "raw": [
+                0.9267,
+                0.9267,
+                0.9267
+              ]
+            },
+            "irregular_plural_subject_verb_agreement_2": {
+              "mean": 0.9033333333333333,
+              "std": 0.00273536509852379,
+              "median": 0.9033,
+              "iqr": 0.003349999999999964,
+              "min": 0.9,
+              "max": 0.9067,
+              "raw": [
+                0.9,
+                0.9067,
+                0.9033
+              ]
+            },
+            "anaphor_number_agreement": {
+              "mean": 0.9967,
+              "std": 0.0,
+              "median": 0.9967,
+              "iqr": 0.0,
+              "min": 0.9967,
+              "max": 0.9967,
+              "raw": [
+                0.9967,
+                0.9967,
+                0.9967
+              ]
+            },
+            "anaphor_gender_agreement": {
+              "mean": 0.9789,
+              "std": 0.0015556349186103902,
+              "median": 0.98,
+              "iqr": 0.0016499999999999293,
+              "min": 0.9767,
+              "max": 0.98,
+              "raw": [
+                0.98,
+                0.98,
+                0.9767
+              ]
+            }
+          },
+          "runs": [
+            {
+              "seed": 0,
+              "wikitext103_ppl": 75.85,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.8833,
+                "D3": 0.8667,
+                "D4": 0.7667,
+                "D5": 0.7083
+              },
+              "blimp_avg6": 0.87,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8,
+                "distractor_agreement_relative_clause": 0.6167,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            },
+            {
+              "seed": 1,
+              "wikitext103_ppl": 76.14,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.8333,
+                "D3": 0.825,
+                "D4": 0.6917,
+                "D5": 0.7083
+              },
+              "blimp_avg6": 0.8739,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8033,
+                "distractor_agreement_relative_clause": 0.63,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.9067,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            },
+            {
+              "seed": 2,
+              "wikitext103_ppl": 77.0,
+              "sva": {
+                "D0": 1.0,
+                "D1": 0.9917,
+                "D2": 0.9417,
+                "D3": 0.9083,
+                "D4": 0.8333,
+                "D5": 0.7833
+              },
+              "blimp_avg6": 0.8606,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.7667,
+                "distractor_agreement_relative_clause": 0.5933,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.9033,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.9767
+              }
+            }
+          ]
+        },
+        "tapekv2_sva_only_h4": {
+          "trainable_params": 67841,
+          "trainable_pct": 0.00084,
+          "wikitext103_ppl": {
+            "mean": 68.19333333333333,
+            "std": 0.8809590733336516,
+            "median": 68.48,
+            "iqr": 1.049999999999983,
+            "min": 67.0,
+            "max": 69.1,
+            "raw": [
+              69.1,
+              68.48,
+              67.0
+            ]
+          },
+          "sva": {
+            "D0": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D2": {
+              "mean": 0.9361333333333333,
+              "std": 0.014153052281712555,
+              "median": 0.9417,
+              "iqr": 0.016649999999999943,
+              "min": 0.9167,
+              "max": 0.95,
+              "raw": [
+                0.9417,
+                0.9167,
+                0.95
+              ]
+            },
+            "D3": {
+              "mean": 0.9416666666666668,
+              "std": 0.006817787193967106,
+              "median": 0.9417,
+              "iqr": 0.008349999999999969,
+              "min": 0.9333,
+              "max": 0.95,
+              "raw": [
+                0.95,
+                0.9333,
+                0.9417
+              ]
+            },
+            "D4": {
+              "mean": 0.8805333333333333,
+              "std": 0.020784021640566974,
+              "median": 0.875,
+              "iqr": 0.025000000000000133,
+              "min": 0.8583,
+              "max": 0.9083,
+              "raw": [
+                0.875,
+                0.8583,
+                0.9083
+              ]
+            },
+            "D5": {
+              "mean": 0.8249666666666666,
+              "std": 0.03118047822311617,
+              "median": 0.8333,
+              "iqr": 0.03749999999999998,
+              "min": 0.7833,
+              "max": 0.8583,
+              "raw": [
+                0.8333,
+                0.7833,
+                0.8583
+              ]
+            }
+          },
+          "blimp_avg6": {
+            "mean": 0.8816666666666667,
+            "std": 0.0022454893057465516,
+            "median": 0.8817,
+            "iqr": 0.002749999999999919,
+            "min": 0.8789,
+            "max": 0.8844,
+            "raw": [
+              0.8789,
+              0.8844,
+              0.8817
+            ]
+          },
+          "blimp_6tasks": {
+            "distractor_agreement_relational_noun": {
+              "mean": 0.8222333333333333,
+              "std": 0.00875455437028188,
+              "median": 0.8267,
+              "iqr": 0.009999999999999898,
+              "min": 0.81,
+              "max": 0.83,
+              "raw": [
+                0.81,
+                0.8267,
+                0.83
+              ]
+            },
+            "distractor_agreement_relative_clause": {
+              "mean": 0.6588999999999999,
+              "std": 0.005687413002997633,
+              "median": 0.6567,
+              "iqr": 0.006699999999999928,
+              "min": 0.6533,
+              "max": 0.6667,
+              "raw": [
+                0.6567,
+                0.6667,
+                0.6533
+              ]
+            },
+            "regular_plural_subject_verb_agreement_2": {
+              "mean": 0.9244333333333333,
+              "std": 0.0016027753706894883,
+              "median": 0.9233,
+              "iqr": 0.0017000000000000348,
+              "min": 0.9233,
+              "max": 0.9267,
+              "raw": [
+                0.9233,
+                0.9233,
+                0.9267
+              ]
+            },
+            "irregular_plural_subject_verb_agreement_2": {
+              "mean": 0.9077666666666667,
+              "std": 0.004151572660517412,
+              "median": 0.9067,
+              "iqr": 0.004999999999999893,
+              "min": 0.9033,
+              "max": 0.9133,
+              "raw": [
+                0.9067,
+                0.9133,
+                0.9033
+              ]
+            },
+            "anaphor_number_agreement": {
+              "mean": 0.9967,
+              "std": 0.0,
+              "median": 0.9967,
+              "iqr": 0.0,
+              "min": 0.9967,
+              "max": 0.9967,
+              "raw": [
+                0.9967,
+                0.9967,
+                0.9967
+              ]
+            },
+            "anaphor_gender_agreement": {
+              "mean": 0.98,
+              "std": 0.0,
+              "median": 0.98,
+              "iqr": 0.0,
+              "min": 0.98,
+              "max": 0.98,
+              "raw": [
+                0.98,
+                0.98,
+                0.98
+              ]
+            }
+          },
+          "runs": [
+            {
+              "seed": 0,
+              "wikitext103_ppl": 69.1,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9417,
+                "D3": 0.95,
+                "D4": 0.875,
+                "D5": 0.8333
+              },
+              "blimp_avg6": 0.8789,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.81,
+                "distractor_agreement_relative_clause": 0.6567,
+                "regular_plural_subject_verb_agreement_2": 0.9233,
+                "irregular_plural_subject_verb_agreement_2": 0.9067,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            },
+            {
+              "seed": 1,
+              "wikitext103_ppl": 68.48,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9167,
+                "D3": 0.9333,
+                "D4": 0.8583,
+                "D5": 0.7833
+              },
+              "blimp_avg6": 0.8844,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8267,
+                "distractor_agreement_relative_clause": 0.6667,
+                "regular_plural_subject_verb_agreement_2": 0.9233,
+                "irregular_plural_subject_verb_agreement_2": 0.9133,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            },
+            {
+              "seed": 2,
+              "wikitext103_ppl": 67.0,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.95,
+                "D3": 0.9417,
+                "D4": 0.9083,
+                "D5": 0.8583
+              },
+              "blimp_avg6": 0.8817,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.83,
+                "distractor_agreement_relative_clause": 0.6533,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.9033,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            }
+          ]
+        },
+        "tapekv2_sva_plus_wt_h1": {
+          "trainable_params": 67841,
+          "trainable_pct": 0.00084,
+          "wikitext103_ppl": {
+            "mean": 69.2,
+            "std": 7.873783503924059,
+            "median": 63.93,
+            "iqr": 8.49499999999999,
+            "min": 63.34,
+            "max": 80.33,
+            "raw": [
+              63.34,
+              63.93,
+              80.33
+            ]
+          },
+          "sva": {
+            "D0": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D1": {
+              "mean": 0.9972333333333333,
+              "std": 0.003912657522565551,
+              "median": 1.0,
+              "iqr": 0.004149999999999987,
+              "min": 0.9917,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                0.9917
+              ]
+            },
+            "D2": {
+              "mean": 0.7389,
+              "std": 0.192593734754448,
+              "median": 0.8667,
+              "iqr": 0.20829999999999993,
+              "min": 0.4667,
+              "max": 0.8833,
+              "raw": [
+                0.8667,
+                0.8833,
+                0.4667
+              ]
+            },
+            "D3": {
+              "mean": 0.7055666666666666,
+              "std": 0.22787694535038475,
+              "median": 0.8667,
+              "iqr": 0.24170000000000003,
+              "min": 0.3833,
+              "max": 0.8667,
+              "raw": [
+                0.8667,
+                0.8667,
+                0.3833
+              ]
+            },
+            "D4": {
+              "mean": 0.6111,
+              "std": 0.20301827503946535,
+              "median": 0.7333,
+              "iqr": 0.22499999999999998,
+              "min": 0.325,
+              "max": 0.775,
+              "raw": [
+                0.7333,
+                0.775,
+                0.325
+              ]
+            },
+            "D5": {
+              "mean": 0.5944333333333334,
+              "std": 0.16103178430221643,
+              "median": 0.7083,
+              "iqr": 0.17079999999999995,
+              "min": 0.3667,
+              "max": 0.7083,
+              "raw": [
+                0.7083,
+                0.7083,
+                0.3667
+              ]
+            }
+          },
+          "blimp_avg6": {
+            "mean": 0.8639000000000001,
+            "std": 0.008061017305526646,
+            "median": 0.8672,
+            "iqr": 0.00945000000000007,
+            "min": 0.8528,
+            "max": 0.8717,
+            "raw": [
+              0.8717,
+              0.8672,
+              0.8528
+            ]
+          },
+          "blimp_6tasks": {
+            "distractor_agreement_relational_noun": {
+              "mean": 0.7777666666666668,
+              "std": 0.012857250440467009,
+              "median": 0.7833,
+              "iqr": 0.015000000000000124,
+              "min": 0.76,
+              "max": 0.79,
+              "raw": [
+                0.7833,
+                0.79,
+                0.76
+              ]
+            },
+            "distractor_agreement_relative_clause": {
+              "mean": 0.6,
+              "std": 0.0374165738677394,
+              "median": 0.61,
+              "iqr": 0.04499999999999993,
+              "min": 0.55,
+              "max": 0.64,
+              "raw": [
+                0.64,
+                0.61,
+                0.55
+              ]
+            },
+            "regular_plural_subject_verb_agreement_2": {
+              "mean": 0.9267,
+              "std": 0.0,
+              "median": 0.9267,
+              "iqr": 0.0,
+              "min": 0.9267,
+              "max": 0.9267,
+              "raw": [
+                0.9267,
+                0.9267,
+                0.9267
+              ]
+            },
+            "irregular_plural_subject_verb_agreement_2": {
+              "mean": 0.9022,
+              "std": 0.0015556349186103904,
+              "median": 0.9033,
+              "iqr": 0.0016499999999999293,
+              "min": 0.9,
+              "max": 0.9033,
+              "raw": [
+                0.9033,
+                0.9,
+                0.9033
+              ]
+            },
+            "anaphor_number_agreement": {
+              "mean": 0.9967,
+              "std": 0.0,
+              "median": 0.9967,
+              "iqr": 0.0,
+              "min": 0.9967,
+              "max": 0.9967,
+              "raw": [
+                0.9967,
+                0.9967,
+                0.9967
+              ]
+            },
+            "anaphor_gender_agreement": {
+              "mean": 0.98,
+              "std": 0.0,
+              "median": 0.98,
+              "iqr": 0.0,
+              "min": 0.98,
+              "max": 0.98,
+              "raw": [
+                0.98,
+                0.98,
+                0.98
+              ]
+            }
+          },
+          "runs": [
+            {
+              "seed": 0,
+              "wikitext103_ppl": 63.34,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.8667,
+                "D3": 0.8667,
+                "D4": 0.7333,
+                "D5": 0.7083
+              },
+              "blimp_avg6": 0.8717,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.7833,
+                "distractor_agreement_relative_clause": 0.64,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.9033,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            },
+            {
+              "seed": 1,
+              "wikitext103_ppl": 63.93,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.8833,
+                "D3": 0.8667,
+                "D4": 0.775,
+                "D5": 0.7083
+              },
+              "blimp_avg6": 0.8672,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.79,
+                "distractor_agreement_relative_clause": 0.61,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.9,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            },
+            {
+              "seed": 2,
+              "wikitext103_ppl": 80.33,
+              "sva": {
+                "D0": 1.0,
+                "D1": 0.9917,
+                "D2": 0.4667,
+                "D3": 0.3833,
+                "D4": 0.325,
+                "D5": 0.3667
+              },
+              "blimp_avg6": 0.8528,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.76,
+                "distractor_agreement_relative_clause": 0.55,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.9033,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            }
+          ]
+        },
+        "tapekv2_sva_plus_wt_h4": {
+          "trainable_params": 67841,
+          "trainable_pct": 0.00084,
+          "wikitext103_ppl": {
+            "mean": 62.1,
+            "std": 12.8908417102996,
+            "median": 53.09,
+            "iqr": 13.725000000000009,
+            "min": 52.88,
+            "max": 80.33,
+            "raw": [
+              53.09,
+              52.88,
+              80.33
+            ]
+          },
+          "sva": {
+            "D0": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "iqr": 0.0,
+              "min": 1.0,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "D1": {
+              "mean": 0.9972333333333333,
+              "std": 0.003912657522565551,
+              "median": 1.0,
+              "iqr": 0.004149999999999987,
+              "min": 0.9917,
+              "max": 1.0,
+              "raw": [
+                1.0,
+                1.0,
+                0.9917
+              ]
+            },
+            "D2": {
+              "mean": 0.7861333333333334,
+              "std": 0.22589889085360487,
+              "median": 0.9417,
+              "iqr": 0.24165000000000003,
+              "min": 0.4667,
+              "max": 0.95,
+              "raw": [
+                0.9417,
+                0.95,
+                0.4667
+              ]
+            },
+            "D3": {
+              "mean": 0.7555666666666667,
+              "std": 0.2632322844097121,
+              "median": 0.9417,
+              "iqr": 0.2792,
+              "min": 0.3833,
+              "max": 0.9417,
+              "raw": [
+                0.9417,
+                0.9417,
+                0.3833
+              ]
+            },
+            "D4": {
+              "mean": 0.6972333333333335,
+              "std": 0.26355956105256784,
+              "median": 0.8667,
+              "iqr": 0.2875000000000001,
+              "min": 0.325,
+              "max": 0.9,
+              "raw": [
+                0.8667,
+                0.9,
+                0.325
+              ]
+            },
+            "D5": {
+              "mean": 0.6916666666666668,
+              "std": 0.2304158896912759,
+              "median": 0.8333,
+              "iqr": 0.2541499999999999,
+              "min": 0.3667,
+              "max": 0.875,
+              "raw": [
+                0.8333,
+                0.875,
+                0.3667
+              ]
+            }
+          },
+          "blimp_avg6": {
+            "mean": 0.8772333333333333,
+            "std": 0.017302472527230172,
+            "median": 0.8883,
+            "iqr": 0.018900000000000028,
+            "min": 0.8528,
+            "max": 0.8906,
+            "raw": [
+              0.8883,
+              0.8906,
+              0.8528
+            ]
+          },
+          "blimp_6tasks": {
+            "distractor_agreement_relational_noun": {
+              "mean": 0.8044333333333333,
+              "std": 0.03153794892224638,
+              "median": 0.8233,
+              "iqr": 0.03500000000000003,
+              "min": 0.76,
+              "max": 0.83,
+              "raw": [
+                0.83,
+                0.8233,
+                0.76
+              ]
+            },
+            "distractor_agreement_relative_clause": {
+              "mean": 0.6478,
+              "std": 0.06963538372599568,
+              "median": 0.6867,
+              "iqr": 0.07835000000000003,
+              "min": 0.55,
+              "max": 0.7067,
+              "raw": [
+                0.6867,
+                0.7067,
+                0.55
+              ]
+            },
+            "regular_plural_subject_verb_agreement_2": {
+              "mean": 0.9267,
+              "std": 0.0,
+              "median": 0.9267,
+              "iqr": 0.0,
+              "min": 0.9267,
+              "max": 0.9267,
+              "raw": [
+                0.9267,
+                0.9267,
+                0.9267
+              ]
+            },
+            "irregular_plural_subject_verb_agreement_2": {
+              "mean": 0.9077666666666667,
+              "std": 0.0031584102892999307,
+              "median": 0.91,
+              "iqr": 0.003350000000000075,
+              "min": 0.9033,
+              "max": 0.91,
+              "raw": [
+                0.91,
+                0.91,
+                0.9033
+              ]
+            },
+            "anaphor_number_agreement": {
+              "mean": 0.9967,
+              "std": 0.0,
+              "median": 0.9967,
+              "iqr": 0.0,
+              "min": 0.9967,
+              "max": 0.9967,
+              "raw": [
+                0.9967,
+                0.9967,
+                0.9967
+              ]
+            },
+            "anaphor_gender_agreement": {
+              "mean": 0.98,
+              "std": 0.0,
+              "median": 0.98,
+              "iqr": 0.0,
+              "min": 0.98,
+              "max": 0.98,
+              "raw": [
+                0.98,
+                0.98,
+                0.98
+              ]
+            }
+          },
+          "runs": [
+            {
+              "seed": 0,
+              "wikitext103_ppl": 53.09,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.9417,
+                "D3": 0.9417,
+                "D4": 0.8667,
+                "D5": 0.8333
+              },
+              "blimp_avg6": 0.8883,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.83,
+                "distractor_agreement_relative_clause": 0.6867,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.91,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            },
+            {
+              "seed": 1,
+              "wikitext103_ppl": 52.88,
+              "sva": {
+                "D0": 1.0,
+                "D1": 1.0,
+                "D2": 0.95,
+                "D3": 0.9417,
+                "D4": 0.9,
+                "D5": 0.875
+              },
+              "blimp_avg6": 0.8906,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.8233,
+                "distractor_agreement_relative_clause": 0.7067,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.91,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            },
+            {
+              "seed": 2,
+              "wikitext103_ppl": 80.33,
+              "sva": {
+                "D0": 1.0,
+                "D1": 0.9917,
+                "D2": 0.4667,
+                "D3": 0.3833,
+                "D4": 0.325,
+                "D5": 0.3667
+              },
+              "blimp_avg6": 0.8528,
+              "blimp_6tasks": {
+                "distractor_agreement_relational_noun": 0.76,
+                "distractor_agreement_relative_clause": 0.55,
+                "regular_plural_subject_verb_agreement_2": 0.9267,
+                "irregular_plural_subject_verb_agreement_2": 0.9033,
+                "anaphor_number_agreement": 0.9967,
+                "anaphor_gender_agreement": 0.98
+              }
+            }
+          ]
+        }
+      },
+      "whitebox_sva_seed0": {
+        "BOS": {
+          "count": 120,
+          "p_push": 0.6368,
+          "p_pop": 0.0,
+          "p_noop": 0.3632,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.8535,
+            0.0247,
+            0.0272,
+            0.0402,
+            0.0286,
+            0.0258
+          ]
+        },
+        "Det_Init": {
+          "count": 120,
+          "p_push": 0.9999,
+          "p_pop": 0.0001,
+          "p_noop": 0.0,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.5544,
+            0.0938,
+            0.0838,
+            0.078,
+            0.1113,
+            0.0787
+          ]
+        },
+        "Head_Subj": {
+          "count": 129,
+          "p_push": 0.9659,
+          "p_pop": 0.0,
+          "p_noop": 0.034,
+          "dominant_state": 0,
+          "mean_belief": [
+            0.2692,
+            0.1606,
+            0.125,
+            0.1024,
+            0.2261,
+            0.1166
+          ]
+        },
+        "Prep": {
+          "count": 480,
+          "p_push": 0.0154,
+          "p_pop": 0.0,
+          "p_noop": 0.9846,
+          "dominant_state": 4,
+          "mean_belief": [
+            0.1719,
+            0.1815,
+            0.1271,
+            0.1006,
+            0.3012,
+            0.1178
+          ]
+        },
+        "Det_PP": {
+          "count": 480,
+          "p_push": 0.0,
+          "p_pop": 0.0,
+          "p_noop": 1.0,
+          "dominant_state": 4,
+          "mean_belief": [
+            0.1713,
+            0.1816,
+            0.127,
+            0.1005,
+            0.3019,
+            0.1177
+          ]
+        },
+        "Distractor_Noun": {
+          "count": 630,
+          "p_push": 0.0,
+          "p_pop": 0.0,
+          "p_noop": 1.0,
+          "dominant_state": 4,
+          "mean_belief": [
+            0.1716,
+            0.1815,
+            0.1271,
+            0.1006,
+            0.3015,
+            0.1177
+          ]
+        },
+        "Main_Verb": {
+          "count": 120,
+          "p_push": 0.3599,
+          "p_pop": 0.0013,
+          "p_noop": 0.6388,
+          "dominant_state": 4,
+          "mean_belief": [
+            0.1712,
+            0.1816,
+            0.127,
+            0.1005,
+            0.3021,
+            0.1177
+          ]
+        }
+      }
+    }
+  }
+}
