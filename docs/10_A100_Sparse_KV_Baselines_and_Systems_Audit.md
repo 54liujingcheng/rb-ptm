@@ -1,5 +1,7 @@
-# A100-80GB 稀疏 KV-Cache 顶会强基线对标、全套 BLiMP 白盒透视与系统实测总报告（Phase-4: Exp 4A–4D）
+# TapeKV（RB-PTM）：A100-80GB 稀疏 KV-Cache 顶会强基线对标、全套 BLiMP 白盒透视与系统实测总报告（Phase-4: Exp 4A–4D）
 
+> **模型正式命名约定**：本项目的 Layer-2 冻结大模型离散纸带 KV 指针路由器正式命名为 **`TapeKV`**（底层 Layer-1 可微离散概率图灵机保留学名 **`RB-PTM`**；为保证原始日志与脚本 100% 可复现，下文表格及代码键值中 `KV-Ptr` / `kv_ptr_*` 即对应 `TapeKV`）。
+>
 > **定位与承接关系**：本报告紧接 [`09_A100大模型扩展与稳定性攻关实验报告.md`](./09_A100_Modern_LLM_Scaling_and_Stability.md)，面向 **ICLR / ICML / NeurIPS / ACL** 主会苛刻审稿人最可能提出的四项核心质疑，在 **NVIDIA A100-SXM4-80GB** 上逐项开展严格公平、等资源预算的定点攻关（**Exp 4A / 4B / 4C / 4D**），给出全部多随机种子原始数据、真实硬件系统剖析、冻结 8B 大模型白盒自动机透视及诚实边界分析。
 
 ---
