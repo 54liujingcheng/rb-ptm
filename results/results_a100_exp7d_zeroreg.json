@@ -1,0 +1,52 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "model": "Meta-Llama-3.1-8B",
+  "kv_budget": 84,
+  "length": 4096,
+  "n_samples": 25,
+  "gamma_ow": 0.55,
+  "tasks": {
+    "ruler_4key_4k": {
+      "acc_pct": {
+        "tapekv20_no_ow": 80.0,
+        "tapekv20_pure_ow": 88.0,
+        "tapekv25_u1": 100.0,
+        "tapekv25_u1_u3b": 100.0
+      },
+      "mean_kv": {
+        "tapekv20_no_ow": 84.0,
+        "tapekv20_pure_ow": 84.0,
+        "tapekv25_u1": 82.9,
+        "tapekv25_u1_u3b": 84.0
+      }
+    },
+    "paraphrase_4key_4k": {
+      "acc_pct": {
+        "tapekv20_no_ow": 20.0,
+        "tapekv20_pure_ow": 32.0,
+        "tapekv25_u1": 36.0,
+        "tapekv25_u1_u3b": 40.0
+      },
+      "mean_kv": {
+        "tapekv20_no_ow": 84.0,
+        "tapekv20_pure_ow": 84.0,
+        "tapekv25_u1": 83.0,
+        "tapekv25_u1_u3b": 84.0
+      }
+    },
+    "heavy_12ev_4k": {
+      "acc_pct": {
+        "tapekv20_no_ow": 56.0,
+        "tapekv20_pure_ow": 60.0,
+        "tapekv25_u1": 56.0,
+        "tapekv25_u1_u3b": 16.0
+      },
+      "mean_kv": {
+        "tapekv20_no_ow": 84.0,
+        "tapekv20_pure_ow": 84.0,
+        "tapekv25_u1": 82.9,
+        "tapekv25_u1_u3b": 84.0
+      }
+    }
+  }
+}

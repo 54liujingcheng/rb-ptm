@@ -1,0 +1,192 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "model": "Meta-Llama-3.1-8B-Instruct",
+  "kv_budget": 512,
+  "lengths": {
+    "4096": {
+      "full_attn": {
+        "oom": false,
+        "peak_vram_delta_mb": 978.9,
+        "latency_s": 0.344,
+        "kv_slots": 4096,
+        "kv_mb": 512.0
+      },
+      "snapkv_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 1461.3,
+        "latency_s": 0.663,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "streaming_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 187.3,
+        "latency_s": 0.457,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_u1_u3": {
+        "oom": false,
+        "peak_vram_delta_mb": 303.7,
+        "latency_s": 0.937,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_full": {
+        "oom": false,
+        "peak_vram_delta_mb": 432.9,
+        "latency_s": 1.13,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      }
+    },
+    "8192": {
+      "full_attn": {
+        "oom": false,
+        "peak_vram_delta_mb": 1956.5,
+        "latency_s": 0.702,
+        "kv_slots": 8192,
+        "kv_mb": 1024.0
+      },
+      "snapkv_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 2923.5,
+        "latency_s": 1.75,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "streaming_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 187.3,
+        "latency_s": 0.895,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_u1_u3": {
+        "oom": false,
+        "peak_vram_delta_mb": 307.4,
+        "latency_s": 1.836,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_full": {
+        "oom": false,
+        "peak_vram_delta_mb": 483.7,
+        "latency_s": 2.234,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      }
+    },
+    "16384": {
+      "full_attn": {
+        "oom": false,
+        "peak_vram_delta_mb": 3912.3,
+        "latency_s": 1.54,
+        "kv_slots": 16384,
+        "kv_mb": 2048.0
+      },
+      "snapkv_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 5847.1,
+        "latency_s": 5.384,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "streaming_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 187.3,
+        "latency_s": 1.806,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_u1_u3": {
+        "oom": false,
+        "peak_vram_delta_mb": 308.2,
+        "latency_s": 3.856,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_full": {
+        "oom": false,
+        "peak_vram_delta_mb": 538.0,
+        "latency_s": 4.663,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      }
+    },
+    "32768": {
+      "full_attn": {
+        "oom": false,
+        "peak_vram_delta_mb": 7825.0,
+        "latency_s": 3.782,
+        "kv_slots": 32768,
+        "kv_mb": 4096.0
+      },
+      "snapkv_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 11696.4,
+        "latency_s": 18.992,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "streaming_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 187.3,
+        "latency_s": 3.57,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_u1_u3": {
+        "oom": false,
+        "peak_vram_delta_mb": 311.4,
+        "latency_s": 7.441,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_full": {
+        "oom": false,
+        "peak_vram_delta_mb": 610.4,
+        "latency_s": 9.134,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      }
+    },
+    "65536": {
+      "full_attn": {
+        "oom": false,
+        "peak_vram_delta_mb": 15649.0,
+        "latency_s": 10.46,
+        "kv_slots": 65536,
+        "kv_mb": 8192.0
+      },
+      "snapkv_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 23393.2,
+        "latency_s": 77.237,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "streaming_512": {
+        "oom": false,
+        "peak_vram_delta_mb": 187.3,
+        "latency_s": 7.146,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_u1_u3": {
+        "oom": false,
+        "peak_vram_delta_mb": 313.3,
+        "latency_s": 14.824,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      },
+      "tapekv25_full": {
+        "oom": false,
+        "peak_vram_delta_mb": 623.6,
+        "latency_s": 18.215,
+        "kv_slots": 512,
+        "kv_mb": 64.0
+      }
+    }
+  }
+}
