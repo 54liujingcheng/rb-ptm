@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "models": [
+      "llama31_8b_inst",
+      "qwen25_3b_inst"
+    ],
+    "tasks": [
+      "qasper",
+      "multifieldqa_en",
+      "hotpotqa",
+      "2wikimqa",
+      "passage_retrieval_en",
+      "lcc"
+    ],
+    "n_samples": 50,
+    "max_len": 12288,
+    "no_vram": false,
+    "out": "/root/rbptm_a100/results/results_a100_exp6_longbench.json"
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "models": {
+    "llama31_8b_inst": {
+      "model_path": "/public/huggingface-models/meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "total_params": 8030261248,
+      "trainable_params": 146732,
+      "trainable_pct": 0.00183,
+      "kv_budget": 512,
+      "max_len": 12288,
+      "vram_12k_kv512": {
+        "prompt_tokens": 12288,
+        "full_attn": {
+          "peak_vram_delta_mb": 2936.2,
+          "prefill_decode1_s": 1.103
+        },
+        "streaming_512": {
+          "peak_vram_delta_mb": 188.1,
+          "prefill_decode1_s": 1.333
+        },
+        "h2o_512": {
+          "peak_vram_delta_mb": 4386.7,
+          "prefill_decode1_s": 3.361
+        },
+        "snapkv_512": {
+          "peak_vram_delta_mb": 4386.7,
+          "prefill_decode1_s": 3.317
+        },
+        "quest_512": {
+          "peak_vram_delta_mb": 4386.7,
+          "prefill_decode1_s": 3.322
+        },
+        "tapekv2_blind_512": {
+          "peak_vram_delta_mb": 378.6,
+          "prefill_decode1_s": 1.812
+        },
+        "tapekv2_query_512": {
+          "peak_vram_delta_mb": 244.6,
+          "prefill_decode1_s": 2.035
+        }
+      },
+      "avg6_pct": {
+        "full_attn": 60.52,
+        "streaming_512": 25.39,
+        "h2o_512": 54.7,
+        "snapkv_512": 58.69,
+        "quest_512": 54.06,
+        "tapekv2_blind_512": 41.04,
+        "tapekv2_query_512": 44.62
+      },
+      "tasks": {
+        "qasper": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 5078.2,
+          "median_prompt_tokens": 4632,
+          "mean_tapekv2_kv_slots": 484.9,
+          "scores_pct": {
+            "full_attn": 37.85,
+            "streaming_512": 16.57,
+            "h2o_512": 25.07,
+            "snapkv_512": 34.27,
+            "quest_512": 25.54,
+            "tapekv2_blind_512": 25.61,
+            "tapekv2_query_512": 27.93
+          }
+        },
+        "multifieldqa_en": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 6665.0,
+          "median_prompt_tokens": 6658,
+          "mean_tapekv2_kv_slots": 479.0,
+          "scores_pct": {
+            "full_attn": 46.36,
+            "streaming_512": 21.91,
+            "h2o_512": 39.64,
+            "snapkv_512": 45.95,
+            "quest_512": 37.95,
+            "tapekv2_blind_512": 30.39,
+            "tapekv2_query_512": 34.97
+          }
+        },
+        "hotpotqa": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 11093.3,
+          "median_prompt_tokens": 12288,
+          "mean_tapekv2_kv_slots": 474.1,
+          "scores_pct": {
+            "full_attn": 61.97,
+            "streaming_512": 25.11,
+            "h2o_512": 58.59,
+            "snapkv_512": 59.87,
+            "quest_512": 58.89,
+            "tapekv2_blind_512": 36.97,
+            "tapekv2_query_512": 42.0
+          }
+        },
+        "2wikimqa": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 6822.5,
+          "median_prompt_tokens": 6367,
+          "mean_tapekv2_kv_slots": 470.1,
+          "scores_pct": {
+            "full_attn": 53.01,
+            "streaming_512": 23.2,
+            "h2o_512": 50.4,
+            "snapkv_512": 49.74,
+            "quest_512": 52.76,
+            "tapekv2_blind_512": 45.57,
+            "tapekv2_query_512": 40.57
+          }
+        },
+        "passage_retrieval_en": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 11943.7,
+          "median_prompt_tokens": 12288,
+          "mean_tapekv2_kv_slots": 476.7,
+          "scores_pct": {
+            "full_attn": 98.0,
+            "streaming_512": 10.0,
+            "h2o_512": 96.0,
+            "snapkv_512": 98.0,
+            "quest_512": 90.0,
+            "tapekv2_blind_512": 48.0,
+            "tapekv2_query_512": 70.0
+          }
+        },
+        "lcc": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 2511.0,
+          "median_prompt_tokens": 2082,
+          "mean_tapekv2_kv_slots": 458.8,
+          "scores_pct": {
+            "full_attn": 65.9,
+            "streaming_512": 55.58,
+            "h2o_512": 58.51,
+            "snapkv_512": 64.31,
+            "quest_512": 59.21,
+            "tapekv2_blind_512": 59.71,
+            "tapekv2_query_512": 52.22
+          }
+        }
+      }
+    },
+    "qwen25_3b_inst": {
+      "model_path": "/public/huggingface-models/Qwen/Qwen2.5-3B-Instruct",
+      "total_params": 3085938688,
+      "trainable_params": 81196,
+      "trainable_pct": 0.00263,
+      "kv_budget": 512,
+      "max_len": 12288,
+      "vram_12k_kv512": {
+        "prompt_tokens": 12288,
+        "full_attn": {
+          "peak_vram_delta_mb": 1406.2,
+          "prefill_decode1_s": 0.582
+        },
+        "streaming_512": {
+          "peak_vram_delta_mb": 77.5,
+          "prefill_decode1_s": 0.804
+        },
+        "h2o_512": {
+          "peak_vram_delta_mb": 2124.0,
+          "prefill_decode1_s": 1.852
+        },
+        "snapkv_512": {
+          "peak_vram_delta_mb": 2124.0,
+          "prefill_decode1_s": 1.854
+        },
+        "quest_512": {
+          "peak_vram_delta_mb": 2124.0,
+          "prefill_decode1_s": 1.854
+        },
+        "tapekv2_blind_512": {
+          "peak_vram_delta_mb": 216.6,
+          "prefill_decode1_s": 1.163
+        },
+        "tapekv2_query_512": {
+          "peak_vram_delta_mb": 106.2,
+          "prefill_decode1_s": 1.536
+        }
+      },
+      "avg6_pct": {
+        "full_attn": 49.1,
+        "streaming_512": 24.72,
+        "h2o_512": 32.21,
+        "snapkv_512": 48.4,
+        "quest_512": 39.3,
+        "tapekv2_blind_512": 32.43,
+        "tapekv2_query_512": 38.18
+      },
+      "tasks": {
+        "qasper": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 5162.4,
+          "median_prompt_tokens": 4720,
+          "mean_tapekv2_kv_slots": 476.5,
+          "scores_pct": {
+            "full_attn": 34.5,
+            "streaming_512": 12.19,
+            "h2o_512": 22.4,
+            "snapkv_512": 32.89,
+            "quest_512": 23.92,
+            "tapekv2_blind_512": 22.36,
+            "tapekv2_query_512": 21.48
+          }
+        },
+        "multifieldqa_en": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 6826.2,
+          "median_prompt_tokens": 6710,
+          "mean_tapekv2_kv_slots": 472.2,
+          "scores_pct": {
+            "full_attn": 46.28,
+            "streaming_512": 22.59,
+            "h2o_512": 32.73,
+            "snapkv_512": 45.08,
+            "quest_512": 38.88,
+            "tapekv2_blind_512": 31.58,
+            "tapekv2_query_512": 37.3
+          }
+        },
+        "hotpotqa": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 11221.8,
+          "median_prompt_tokens": 12288,
+          "mean_tapekv2_kv_slots": 476.6,
+          "scores_pct": {
+            "full_attn": 44.06,
+            "streaming_512": 19.63,
+            "h2o_512": 32.2,
+            "snapkv_512": 40.04,
+            "quest_512": 35.96,
+            "tapekv2_blind_512": 26.62,
+            "tapekv2_query_512": 31.72
+          }
+        },
+        "2wikimqa": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 7120.2,
+          "median_prompt_tokens": 6761,
+          "mean_tapekv2_kv_slots": 469.2,
+          "scores_pct": {
+            "full_attn": 46.68,
+            "streaming_512": 32.01,
+            "h2o_512": 35.39,
+            "snapkv_512": 45.53,
+            "quest_512": 38.85,
+            "tapekv2_blind_512": 35.69,
+            "tapekv2_query_512": 35.4
+          }
+        },
+        "passage_retrieval_en": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 12074.5,
+          "median_prompt_tokens": 12288,
+          "mean_tapekv2_kv_slots": 467.7,
+          "scores_pct": {
+            "full_attn": 62.0,
+            "streaming_512": 6.0,
+            "h2o_512": 8.0,
+            "snapkv_512": 64.0,
+            "quest_512": 36.0,
+            "tapekv2_blind_512": 24.0,
+            "tapekv2_query_512": 46.0
+          }
+        },
+        "lcc": {
+          "n_samples": 50,
+          "mean_prompt_tokens": 2528.5,
+          "median_prompt_tokens": 2090,
+          "mean_tapekv2_kv_slots": 459.6,
+          "scores_pct": {
+            "full_attn": 61.08,
+            "streaming_512": 55.9,
+            "h2o_512": 62.57,
+            "snapkv_512": 62.87,
+            "quest_512": 62.16,
+            "tapekv2_blind_512": 54.31,
+            "tapekv2_query_512": 57.16
+          }
+        }
+      }
+    }
+  }
+}

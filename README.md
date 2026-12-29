@@ -1,8 +1,9 @@
 # TapeKV: Unified Stateful Discrete-Tape Automata (`RB-PTM`) for Zero-Forgetting $O(1)$-Memory Frozen-LLM KV Caching
 
-> **Exploratory Research Prototype & Reproducible Artifact (`TapeKV 2.0` + `TapeKV 1.0` + Layer-1 `RB-PTM`)** — **`TapeKV`** is a `< 0.003%`-parameter zero-forgetting **Stateful Discrete-Tape KV-Cache Router** (logged as `tapekv2_*` / `kv_ptr_*` in raw logs) built atop **`RB-PTM`** (Layer-1 end-to-end differentiable discrete-tape Probabilistic Turing Machine combining classical **beam hypothesis recombination**, **Rao-Blackwellized particle filtering**, and **FIVO**). Validated across **65× model scale** (`124M GPT-2` → **`3.09B Qwen2.5-3B`** → **`8.03B Meta-Llama-3.1-8B`**) head-to-head against **`H2O` (NeurIPS'23)**, **`SnapKV` (NeurIPS'24)**, **`Quest` (ICML'24)**, and **`StreamingLLM`** on **All 6 Official `BLiMP` tasks (1,800 pairs)**, **`WikiText-103`**, **Zero-Lexical-Overlap `Paraphrase-4Key`**, **12-Event `Heavy-Stateful-Update`**, **`RULER-4096`**, and **Zero-Contention CUDA Profiling up to `L = 16,384`** (**1,100+ multi-seed RTX 4090 D & A100-SXM4-80GB runs**).
+> **Exploratory Research Prototype & Reproducible Artifact (`TapeKV 2.0` + `TapeKV 1.0` + Layer-1 `RB-PTM`)** — **`TapeKV`** is a `< 0.003%`-parameter zero-forgetting **Stateful Discrete-Tape KV-Cache Router** (logged as `tapekv2_*` / `kv_ptr_*` in raw logs) built atop **`RB-PTM`** (Layer-1 end-to-end differentiable discrete-tape Probabilistic Turing Machine combining classical **beam hypothesis recombination**, **Rao-Blackwellized particle filtering**, and **FIVO**). Validated across **65× model scale** (`124M GPT-2` → **`3.09B Qwen2.5-3B / Instruct`** → **`8.03B Meta-Llama-3.1-8B / Instruct`**) head-to-head against **`H2O` (NeurIPS'23)**, **`SnapKV` (NeurIPS'24)**, **`Quest` (ICML'24)**, and **`StreamingLLM`** on **Official `THUDM/LongBench` (6 Tasks, 600 Real 12K Docs)**, **All 6 Official `BLiMP` tasks (1,800 pairs)**, **`WikiText-103`**, **Zero-Lexical-Overlap `Paraphrase-4Key`**, **12-Event `Heavy-Stateful-Update`**, **`RULER-4096`**, and **Zero-Contention CUDA Profiling up to `L = 16,384`** (**1,100+ multi-seed RTX 4090 D & A100-SXM4-80GB runs**).
 
-- **NEW Phase-5 `TapeKV 2.0` Upgrade, 12-Event Overwrite, Paraphrase & 16K Systems Report (`Exp 5A / 5A-OW / 5B / 5C`)**: [`docs/11_TapeKV_2_0_Architecture_and_16K_Evaluation.md`](./docs/11_TapeKV_2_0_Architecture_and_16K_Evaluation.md)
+- **NEW Phase-6 Official `THUDM/LongBench` Real-World Benchmark Report (`Exp 6`, 6 Tasks, 600 Docs up to `12K`, Zero-Leakage)**: [`docs/12_TapeKV_2_0_LongBench_Evaluation.md`](./docs/12_TapeKV_2_0_LongBench_Evaluation.md)
+- **Phase-5 `TapeKV 2.0` Upgrade, 12-Event Overwrite, Paraphrase & 16K Systems Report (`Exp 5A / 5A-OW / 5B / 5C`)**: [`docs/11_TapeKV_2_0_Architecture_and_16K_Evaluation.md`](./docs/11_TapeKV_2_0_Architecture_and_16K_Evaluation.md)
 - **Phase-4 Sparse-KV Baselines, 6-BLiMP White-Box & 366× Beyond-CFL Report (`Exp 4A–4D`)**: [`docs/10_A100_Sparse_KV_Baselines_and_Systems_Audit.md`](./docs/10_A100_Sparse_KV_Baselines_and_Systems_Audit.md)
 - **Phase-3 A100 Scaling & 100% Stability Report (`Exp 1A/1B + Exp 3A/3B`)**: [`docs/09_A100_Modern_LLM_Scaling_and_Stability.md`](./docs/09_A100_Modern_LLM_Scaling_and_Stability.md)
 - **3-Page Research Brief (PDF)**: [`brief/RB_PTM_Research_Brief.pdf`](./brief/RB_PTM_Research_Brief.pdf)
@@ -17,7 +18,7 @@ To maintain strict transparency and avoid overclaiming:
 - **Established Prior Building Blocks & Baselines (Not Claimed as New)**:
   - **Beam Hypothesis Recombination** (Och & Ney; Koehn; Tomita 1987; Huang & Sagae ACL 2010; Fearnhead & Clifford 2003), **RBPF** (Doucet et al., UAI 2000), **FIVO** (Maddison et al., NeurIPS 2017), **Motzkin Path Combinatorics** (Flajolet & Sedgewick), and **Late-Interaction MaxSim / Johnson-Lindenstrauss Projections**.
   - **Sparse KV-Cache Methods**: `StreamingLLM` (Xiao et al., ICLR 2024), `H2O` (Zhang et al., NeurIPS 2023), `SnapKV` (Li et al., NeurIPS 2024), and `Quest` (Tang et al., ICML 2024).
-  - **Public Benchmarks**: `BLiMP` (Warstadt et al., TACL 2020), `WikiText-103` (Merity et al., ICLR 2017), `RULER` (Hsieh et al., COLM 2024), and Chomsky-hierarchy benchmarks (Delétang et al., ICLR 2023).
+  - **Public Benchmarks**: `LongBench` (Bai et al., ACL 2024), `BLiMP` (Warstadt et al., TACL 2020), `WikiText-103` (Merity et al., ICLR 2017), `RULER` (Hsieh et al., COLM 2024), and Chomsky-hierarchy benchmarks (Delétang et al., ICLR 2023).
 
 - **What This Project Contributes (Synthesis, Theory, `TapeKV 2.0` Architecture & Empirical Findings)**:
   1. **Layer 1 — Discrete-Tape `RB-PTM`, Formal Optimization Theory & 100% Multimodal Scaling**:
@@ -29,9 +30,24 @@ To maintain strict transparency and avoid overclaiming:
      - **Beats `SnapKV` & `Quest` in BOTH Accuracy and Memory on Dynamic & Semantic Long Context (`Exp 5A` & `Exp 5A-OW`)**: ONE universal `< 0.003%` controller trained ONLY at `L=192` achieves `100%` across all 5 lengths on `Qwen RULER-2Key`, `84%` on `4Key` (`+52%` over Phase-4A 1.0), `60%` on zero-lexical-overlap `Paraphrase-4Key` (`SnapKV 0%`, `Quest 4%`), **`40%` on `Llama-8B Paraphrase-4Key` (`2.0×` Full-Attn `20%` & `SnapKV 20%` via KV Denoising!)**, and **`56%–60%` on 12-Event `Heavy-Stateful-Update` on `Llama-8B`** (`+12%..+20%` from decoupled online overwrite, beating BOTH `SnapKV 36%` and `Quest 36%` by **`+20%`**!).
      - **Surpasses `Full-Attn 8B` on Deep Adversarial SVA & All 6 Official `BLiMP` Tasks with `100.0%` White-Box Distractor Filtering (`Exp 5B`)**: With **zero extra params** (`35.1K / 67.8K`), `TapeKV 2.0` cuts `WikiText-103` PPL by **19–23%** (`62.6→48.0`, `65.6→53.1`), pushes `Llama-8B` `BLiMP-6` (1,800 pairs) to **`88.83%`** (beating `Full-Attn 87.28%`, `SWA-W8 86.94%`, `TapeKV 1.0 88.22%`, & `SnapKV-9 88.72%`), surpasses `Full-Attn 8B` on deep `SVA D4/D5` (`87.5 / 83.3% > 85.0 / 81.7%`), and achieves **`100.0%` (`0.0% PUSH`) white-box distractor noun filtering** on BOTH 3B & 8B!
 
+     - **Zero-Leakage Transfer to Official `THUDM/LongBench` (`Exp 6`, 6 Tasks, 600 Real 12K Docs, Equal KV=`512`)**: Trained ONLY self-supervised on 160 short `L=256` unlabeled `WikiText-103 val` chunks (48× shorter, zero LongBench data), **`TapeKV 2.0-Query-512`** closes **`54.7%` (Llama-3.1-8B-Instruct: `44.62` vs `SWA 25.39`, `+19.23` pts)** and **`55.2%` (Qwen2.5-3B-Instruct: `38.18` vs `SWA 24.72`, `+13.46` pts)** of the gap to `Full-Attn` in strict **`106–245 MB`** $O(1)$ streaming peak VRAM (**`12.0×–13.2×`** < `Full-Attn`, **`17.9×–20.0×`** < `SnapKV/Quest/H2O`), **beating full-prefill `H2O-512` (`32.21`) by `+5.97` pts on Qwen-3B 6-task avg**, beating `Quest` (`+10.0`) & `H2O` (`+38.0`) on Qwen `passage_retrieval_en`, and beating `Quest` & `H2O` on Llama `qasper` (`27.93`) and `lcc` (`Blind 59.71`).
+
 ---
 
 ## Headline Empirical Results (`TapeKV 2.0`, Multi-Seed Medians + Honest Trade-Offs)
+
+### 0. Phase-6 Official `THUDM/LongBench` Real-World Benchmark (`Exp 6`, `n=50`/Task, `L <= 12,288`, Equal KV = `512`, 100% Zero-Leakage)
+
+| Frozen Instruct LLM (`n=50`/task, 600 Docs) | `Full-Attn` *(Unbounded)* | `SnapKV-512` *($O(L^2)$)* | `Quest-512` *($O(L^2)$)* | `H2O-512` *($O(L^2)$)* | **`TapeKV 2.0-Query` *(True $O(1)$)*** | **`TapeKV 2.0-Blind` *(True $O(1)$)*** | `StreamingLLM-512` *(True $O(1)$)* |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Llama-3.1-8B-Inst`** 6-Task Avg (`qasper / mfqa / hotpot / 2wiki / retr / lcc`) | `60.52` | `58.69` | `54.06` | `54.70` | **`44.62`** *(+19.23 vs SWA; `qasper 27.93 > Q/H`)* | **`41.04`** *(`lcc 59.71 > Q/H`)* | `25.39` |
+| **`Llama-3.1-8B-Inst`** Peak VRAM @ `12K` (`model.model`) | `2,936 MB` | `4,387 MB` | `4,387 MB` | `4,387 MB` | **`245 MB`** ***(12.0×↓ Full, 17.9×↓ Snap!)*** | **`379 MB`** *(11.6×↓ Snap)* | `188 MB` |
+| **`Qwen2.5-3B-Inst`** 6-Task Avg (`300` Docs) | `49.10` | `48.40` | `39.30` | `32.21` | **`38.18`** ***(+5.97 > H2O, `retr 46.0 > Q/H`!)*** | **`32.43`** ***(Blind > H2O!)*** | `24.72` |
+| **`Qwen2.5-3B-Inst`** Peak VRAM @ `12K` (`model.model`) | `1,406 MB` | `2,124 MB` | `2,124 MB` | `2,124 MB` | **`106 MB`** ***(13.2×↓ Full, 20.0×↓ Snap!)*** | **`217 MB`** *(9.8×↓ Snap)* | `78 MB` |
+
+*(Honest note: When `1.4–4.4 GB` $O(L^2)$ full-prefill VRAM is affordable, per-layer post-prefill `SnapKV-512` (`58.69 / 48.40`) remains higher in raw accuracy than single-pass shared-tape `TapeKV 2.0`; inside the true $O(1)$ streaming budget, `TapeKV 2.0` lifts accuracy by `+13.5` to `+19.2` pts with zero LongBench training data.)*
+
+![Phase-6 Exp 6 Official THUDM/LongBench 6-Task Benchmark and 12K Peak Prefill VRAM Pareto Frontier](./figures/fig_a100_7_tapekv2_longbench_6tasks.png)
 
 ### 1. Phase-5 Universal Long-Context Suite (`L = 4,096`, Equal KV = `84` Slots = 97.95% Compression) & `L = 16,384` Systems (`Exp 5A / 5A-OW / 5C`)
 
@@ -74,14 +90,18 @@ To maintain strict transparency and avoid overclaiming:
 ```text
 rb-ptm/
 ├── brief/     # 3-page Research Brief (PDF + XeLaTeX source)
-├── docs/      # Full Technical Reports: Phase-1 (07), Phase-2 (08), Phase-3 (09), Phase-4 (10), Phase-5 TapeKV 2.0 (11)
-├── figures/   # 12 visually audited 300-DPI PNG figures
-├── results/   # 30 complete multi-seed raw JSON logs (RTX 4090 D + A100-SXM4-80GB)
-└── src/       # RB-PTM + TapeKV 2.0 core, Phase 1–5 experiment scripts & 300-DPI plotting
+├── docs/      # Full Technical Reports: Phase-1 (07), Phase-2 (08), Phase-3 (09), Phase-4 (10), Phase-5 TapeKV 2.0 (11), Phase-6 LongBench (12)
+├── figures/   # 13 visually audited 300-DPI PNG figures
+├── results/   # 31 complete multi-seed raw JSON logs (RTX 4090 D + A100-SXM4-80GB)
+└── src/       # RB-PTM + TapeKV 2.0 core, Phase 1–6 experiment scripts & 300-DPI plotting
 ```
 
 ```bash
 pip install -r requirements.txt
+
+# Reproduce Phase-6 Official THUDM/LongBench Suite (6 Tasks, 600 Real 12K Docs, Zero-Leakage Self-Supervised)
+python src/exp_a100_6_longbench.py --models llama31_8b_inst qwen25_3b_inst --n_samples 50 --max_len 12288 --out results/results_a100_exp6_longbench.json
+python src/plot_a100_phase6_longbench.py
 
 # Reproduce Phase-5 TapeKV 2.0 Full Suite (5 Long-Context Benchmarks, 12-Event Overwrite, BLiMP-6 & 16K Systems)
 python src/exp_a100_5a_tapekv2_longctx.py --models qwen25_3b llama31_8b --lengths 256 512 1024 2048 4096 --seeds 0 1 2
@@ -97,5 +117,5 @@ python src/plot_a100_phase5_tapekv2.py results figures
 - Huang & Sagae, *Dynamic Programming for Linear-Time Incremental Parsing*, ACL 2010; Fearnhead & Clifford, JRSS-B 2003.
 - Warstadt et al., *BLiMP: The Benchmark of Linguistic Minimal Pairs for English*, TACL 2020.
 - DuSell & Chiang, *Nondeterministic Stack RNNs*, CoNLL 2020; *Stack Attention*, ICLR 2024; Delétang et al., *Chomsky Hierarchy*, ICLR 2023.
-- Zhang et al., *H2O*, NeurIPS 2023; Xiao et al., *StreamingLLM*, ICLR 2024; Li et al., *SnapKV*, NeurIPS 2024; Tang et al., *Quest*, ICML 2024; Hsieh et al., *RULER*, COLM 2024.
+- Zhang et al., *H2O*, NeurIPS 2023; Xiao et al., *StreamingLLM*, ICLR 2024; Li et al., *SnapKV*, NeurIPS 2024; Tang et al., *Quest*, ICML 2024; Hsieh et al., *RULER*, COLM 2024; Bai et al., *LongBench*, ACL 2024.
 - Yang, Kautz & Hatamizadeh, *Gated Delta Networks*, ICLR 2025; Fan et al., *Looped Transformers*, ICLR 2025.
