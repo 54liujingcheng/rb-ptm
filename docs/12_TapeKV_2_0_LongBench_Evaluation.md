@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Historical Pre-Audit Document (Superseded & Partially Retracted):** This report was written before the 2026-12-29 independent audit and pre-registered verification suite. Several claims herein (including duplicate-state merging gain, orthogonal initialization attribution, Theorems 1–2, strict $O(KT)$ complexity, and Layer-1/Layer-2 conflation) were falsified or retracted. **Read [`14_audit_verification_and_archive.md`](./14_audit_verification_and_archive.md) first for the verified record.**
+
 # Phase 6 Report: Official `THUDM/LongBench` Real-World Long-Context Benchmark (`Exp 6`)
 
 > **Protocol & Zero-Leakage Guarantee**: This report completes `TapeKV 2.0`'s empirical evaluation on official real-world long-document benchmarks. On an **NVIDIA A100-SXM4-80GB**, we evaluate 100% frozen **`Meta-Llama-3.1-8B-Instruct` (8.03B)** and **`Qwen2.5-3B-Instruct` (3.09B)** across **6 canonical English `THUDM/LongBench` tasks** spanning 5 real-world categories (`qasper`, `multifieldqa_en`, `hotpotqa`, `2wikimqa`, `passage_retrieval_en`, `lcc`; $n = 50$ documents/task = **600 real documents up to `12,288` tokens × 7 methods = 4,200 long-document evaluations**) under a strict **Equal-KV Budget (`<= 512` active KV slots, up to 95.8% compression)**.

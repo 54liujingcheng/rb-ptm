@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Historical Pre-Audit Document (Superseded & Partially Retracted):** This report was written before the 2026-12-29 independent audit and pre-registered verification suite. Several claims herein (including duplicate-state merging gain, orthogonal initialization attribution, Theorems 1–2, strict $O(KT)$ complexity, and Layer-1/Layer-2 conflation) were falsified or retracted. **Read [`14_audit_verification_and_archive.md`](./14_audit_verification_and_archive.md) first for the verified record.**
+
 # TapeKV 2.0: Unified Stateful Read-Write Discrete-Tape Automaton & 16K Systems Evaluation (Phase-5: Exp 5A / 5A-OW / 5B / 5C)
 
 > **Progression**: Directly extending [`10_A100_Sparse_KV_Baselines_and_Systems_Audit.md`](./10_A100_Sparse_KV_Baselines_and_Systems_Audit.md), this report documents **`TapeKV 2.0`** (built atop Layer-1 `RB-PTM`) and its full multi-seed evaluation on **NVIDIA A100-SXM4-80GB** across 100% frozen **`Qwen2.5-3B`** (3.09B) and **`Meta-Llama-3.1-8B`** (8.03B) (`Exp 5A`, `Exp 5A-OW`, `Exp 5B`, `Exp 5C`) — closing all four architectural bottlenecks of `TapeKV 1.0` while maintaining **100% frozen LLM weights**, **`< 0.003%` trainable parameters**, **zero custom CUDA/Triton kernels**, and **strictly flat $O(1)$ peak VRAM (`232 MB` at `L = 16,384`)**.

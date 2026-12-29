@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Historical Pre-Audit Document (Superseded & Partially Retracted):** This report was written before the 2026-12-29 independent audit and pre-registered verification suite. Several claims herein (including duplicate-state merging gain, orthogonal initialization attribution, Theorems 1–2, strict $O(KT)$ complexity, and Layer-1/Layer-2 conflation) were falsified or retracted. **Read [`14_audit_verification_and_archive.md`](./14_audit_verification_and_archive.md) first for the verified record.**
+
 # TapeKV（RB-PTM）：A100-80GB 稀疏 KV-Cache 顶会强基线对标、全套 BLiMP 白盒透视与系统实测总报告（Phase-4: Exp 4A–4D）
 
 > **模型正式命名约定**：本项目的 Layer-2 冻结大模型离散纸带 KV 指针路由器正式命名为 **`TapeKV`**（底层 Layer-1 可微离散概率图灵机保留学名 **`RB-PTM`**；为保证原始日志与脚本 100% 可复现，下文表格及代码键值中 `KV-Ptr` / `kv_ptr_*` 即对应 `TapeKV`）。

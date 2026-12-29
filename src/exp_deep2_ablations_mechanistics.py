@@ -83,8 +83,8 @@ def run_ablations_2a(seeds: List[int], steps: int, device: torch.device) -> Dict
                 sched.step()
             el = time.time() - t0
 
-            r_id = evaluate_exact_kl_deep(model, "rb_ptm_merged", "ambig_mix", 2, 12, 160, device, k_particles=16, seed=1001)
-            r_ood = evaluate_exact_kl_deep(model, "rb_ptm_merged", "ambig_mix", 13, 24, 160, device, k_particles=16, seed=2002)
+            r_id = evaluate_exact_kl_deep(model, "rb_ptm_merged", "ambig_mix", 2, 12, 160, device, k_particles=16, seed=1001, merge_duplicates=merge_d)
+            r_ood = evaluate_exact_kl_deep(model, "rb_ptm_merged", "ambig_mix", 13, 24, 160, device, k_particles=16, seed=2002, merge_duplicates=merge_d)
             # Check dual-mode success: OOD KL < 0.25 indicates BOTH pal and copy modes learned!
             runs.append({
                 "seed": s,

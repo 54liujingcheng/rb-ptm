@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Historical Pre-Audit Document (Superseded & Partially Retracted):** This report was written before the 2026-12-29 independent audit and pre-registered verification suite. Several claims herein (including duplicate-state merging gain, orthogonal initialization attribution, Theorems 1–2, strict $O(KT)$ complexity, and Layer-1/Layer-2 conflation) were falsified or retracted. **Read [`14_audit_verification_and_archive.md`](./14_audit_verification_and_archive.md) first for the verified record.**
+
 # A100-80GB 大模型扩展、长上下文 RULER 外推与稳定性攻关实验报告（Exp 1 & Exp 3）
 
 > **定位与承接关系**：本报告紧接 [`08_RB_PTM全套进阶实验与真实语言验证报告.md`](./08_RB_PTM_Advanced_Experiments_and_Theory.md) 中明确列出的两大顶会核心短板，在 **NVIDIA A100-SXM4-80GB**（BF16 精度、256 核 CPU、1 TB 内存）上直接展开定点攻关，系统完成 **实验 1（现代 3B/8B 冻结开源大模型公认基准与长上下文 RULER 外推）** 与 **实验 3（10 种子双模态收敛稳定性攻关与多指针压力测试）**，并提供全部多随机种子原始数据统计与诚实边界审计。

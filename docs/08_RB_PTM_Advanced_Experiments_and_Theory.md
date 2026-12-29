@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Historical Pre-Audit Document (Superseded & Partially Retracted):** This report was written before the 2026-12-29 independent audit and pre-registered verification suite. Several claims herein (including duplicate-state merging gain, orthogonal initialization attribution, Theorems 1–2, strict $O(KT)$ complexity, and Layer-1/Layer-2 conflation) were falsified or retracted. **Read [`14_audit_verification_and_archive.md`](./14_audit_verification_and_archive.md) first for the verified record.**
+
 # Rao-Blackwellized 概率图灵机（RB-PTM）进阶实证、真实语言扩展与理论证明报告
 
 > **报告定位**：继前期探针筛选（早期探针筛选实验）与第一阶段深度验证（[07_RB_PTM深度科研实验报告.md](./07_RB_PTM_Deep_Experimental_Report.md)）之后，本报告系统呈现面向 **ICML / NeurIPS / ICLR / ACL** 顶会审稿标准的完整进阶实验套件（**E1–E5**，覆盖 P0 证伪清障与 P1 真实语言/代码/超 CFL 扩展，新增 **200+ 次多随机种子 RTX 4090 D 实测**）以及 **E7 两项严格形式化数学定理与完整证明**。

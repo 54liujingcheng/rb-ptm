@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Historical Pre-Audit Document (Superseded & Partially Retracted):** This report was written before the 2026-12-29 independent audit and pre-registered verification suite. Several claims herein (including duplicate-state merging gain, orthogonal initialization attribution, Theorems 1–2, strict $O(KT)$ complexity, and Layer-1/Layer-2 conflation) were falsified or retracted. **Read [`14_audit_verification_and_archive.md`](./14_audit_verification_and_archive.md) first for the verified record.**
+
 # 状态合并饶-布莱克维尔化粒子滤波神经图灵机（RB-PTM）：深度科研实验报告
 
 > **研究定位**：本报告面向 ICML / NeurIPS / ICLR / ACL 顶级学术会议发表标准，是探针筛选阶段（见 早期探针筛选实验）后的**完整深度实证研究报告**。

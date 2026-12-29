@@ -80,6 +80,7 @@ def evaluate_exact_kl_deep(
     k_particles: int = 16,
     rb_mode: str = "beam",
     seed: int = 1001,
+    merge_duplicates: bool = True,
 ) -> Dict[str, float]:
     rng_st = np.random.get_state()
     np.random.seed(seed)
@@ -94,7 +95,7 @@ def evaluate_exact_kl_deep(
         for i in range(0, n_samples, bs):
             ib, tb, mb = inp[i:i + bs], tgt[i:i + bs], mask[i:i + bs]
             if model_name == "rb_ptm_merged":
-                out = model.forward_rb_ptm(ib, tb, mb, num_particles=k_particles, mode=rb_mode, merge_duplicates=True)
+                out = model.forward_rb_ptm(ib, tb, mb, num_particles=k_particles, mode=rb_mode, merge_duplicates=merge_duplicates)
                 all_lp.append(out["pred_log_probs"].cpu().numpy())
                 ents.append(out["mean_act_ent"])
             else:

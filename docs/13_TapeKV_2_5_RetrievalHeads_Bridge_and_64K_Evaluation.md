@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Historical Pre-Audit Document (Superseded & Partially Retracted):** This report was written before the 2026-12-29 independent audit and pre-registered verification suite. Several claims herein (including duplicate-state merging gain, orthogonal initialization attribution, Theorems 1–2, strict $O(KT)$ complexity, and Layer-1/Layer-2 conflation) were falsified or retracted. **Read [`14_audit_verification_and_archive.md`](./14_audit_verification_and_archive.md) first for the verified record.**
+
 # Phase 7 Report: `TapeKV 2.5` — Native Retrieval-Head Fusion, Stateful 2-Hop Bridge Automaton, 64K Systems Scaling & Cross-Task Compatibility (`Exp 7A–7D`)
 
 > **Zero-Extra-Parameter, Zero-Leakage Streaming Upgrades**: Reusing the exact same `< 0.003%`-parameter `TapeKV 2.0` controller trained solely on 160 short unlabeled `L = 256` `WikiText-103 val` chunks (ZERO LongBench data), **`TapeKV 2.5`** introduces three principled, true $O(1)$-memory inference upgrades:

@@ -418,15 +418,16 @@ class StateMergedRBPTM(nn.Module):
             c_bels = torch.stack(cand_bels, dim=1).view(b, k * self.NUM_ACTIONS, self.Q)
 
             if mode == "beam":
-                # EXACT DUPLICATE POINTER-CONFIGURATION MERGING (vectorized across batch!)
-                # Two children from the same input sequence sharing identical (wp, rp) AND identical
-                # last-written tape symbol have identical tape configuration on write-append traces;
-                # we also include a fast polynomial hash over the tape contents for 100% exactness!
+                # Exact element-wise duplicate pointer+tape configuration merging (zero hash collisions).
+                # Note: Post-audit Exp V1 showed that on unmarked_copy and ambig_mix with exploration,
+                # merging provides no statistically significant gain over an unmerged beam (p > 0.62).
                 if merge_duplicates and k > 1:
                     with torch.no_grad():
-                        t_hash = (c_tapes * pos_weights[None, None, :]).sum(dim=-1)  # [B, 5K]
-                        sig = (c_wps * 256 + c_rps) * 1000003 + (t_hash % 1000003)   # [B, 5K]
-                        eq = (sig.unsqueeze(2) == sig.unsqueeze(1)) & (flat_lw.unsqueeze(1) > -1e5)
+                        active_len = min(tape_len, t + 2)
+                        t_slice_u8 = c_tapes[:, :, :active_len].to(torch.uint8)
+                        ptr_eq = (c_wps.unsqueeze(2) == c_wps.unsqueeze(1)) & (c_rps.unsqueeze(2) == c_rps.unsqueeze(1))
+                        tape_eq = (t_slice_u8.unsqueeze(2) == t_slice_u8.unsqueeze(1)).all(dim=-1)
+                        eq = ptr_eq & tape_eq & (flat_lw.unsqueeze(1) > -1e5)
                         first_idx = torch.where(eq, idx_grid, torch.full_like(idx_grid, k5)).min(dim=-1).values
                         is_canon = (first_idx == ar_k5[None, :]) & (flat_lw > -1e5)
 
@@ -564,6 +565,7 @@ class NDStackRNNLM(nn.Module):
         log_alpha = torch.full((b, qg), -1e9, device=device)
         log_alpha[:, 0] = 0.0
         alpha_list = [log_alpha]  # alpha_list[t] has shape [B, QG]
+        cum_shifts = [torch.zeros((b, 1), device=device)]  # Exact cumulative log-shift C_t for scale restoration on pops!
 
         # Store chart slices gamma_table[j]: tensor of shape [B, j, QG, QG] for j >= 1
         gamma_table: List[Optional[torch.Tensor]] = [None] * (t_len + 1)
@@ -654,17 +656,21 @@ class NDStackRNNLM(nn.Module):
             pr_mat = torch.logaddexp(lp_push, lp_repl)  # [B, QG, QG]
             alpha_next = torch.logsumexp(alpha_list[t].unsqueeze(-1) + pr_mat, dim=1)  # [B, QG]
             if t > 0:
-                # Add pop transitions closing back to any k in 0..t-1:
-                # alpha_k [B, t, Q, G] + close_k [B, t, Q, G, Q(r)] -> sum over (k, q_k) -> [B, G, Q(r)] -> [B, QG]
-                a_stack = torch.stack(alpha_list[:t], dim=1).view(b, t, q, g)  # [B, t, Q, G]
-                ck_all = close_k.view(b, t, q, g, q)                          # [B, t, Q, G, Q]
+                # Restore exact log-scale difference (C_k - C_t) before summing over k < t (fixes post-audit scale bug!).
+                c_t = cum_shifts[t]                                              # [B, 1]
+                c_ks = torch.stack(cum_shifts[:t], dim=1).squeeze(-1)            # [B, t]
+                scale_diff = (c_ks - c_t).unsqueeze(-1).unsqueeze(-1)            # [B, t, 1, 1]
+                a_stack = torch.stack(alpha_list[:t], dim=1).view(b, t, q, g) + scale_diff
+                ck_all = close_k.view(b, t, q, g, q)                             # [B, t, Q, G, Q]
                 alpha_pop = torch.logsumexp(a_stack.unsqueeze(-1) + ck_all, dim=(1, 2))  # [B, G, Q]
                 alpha_pop = alpha_pop.transpose(1, 2).reshape(b, qg)
                 alpha_next = torch.logaddexp(alpha_next, alpha_pop)
 
-            # Stabilize alpha_next (subtract max so log-weights stay centered near 0)
-            alpha_next = alpha_next - alpha_next.max(dim=-1, keepdim=True).values.detach()
+            # Stabilize alpha_next and record cumulative shift C_{t+1} = C_t + m_next
+            m_next = alpha_next.max(dim=-1, keepdim=True).values.detach()
+            alpha_next = alpha_next - m_next
             alpha_list.append(alpha_next)
+            cum_shifts.append(cum_shifts[t] + m_next)
 
             new_read = F.softmax(alpha_next, dim=-1)
             logits_list.append(self.out_head(torch.cat([h, new_read], dim=-1)))

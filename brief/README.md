@@ -1,0 +1,2 @@
+> [!WARNING]
+> **Superseded Pre-Audit Draft:** `RB_PTM_Research_Brief.pdf` and its `.tex` source were generated prior to the 2026-12-29 independent audit and pre-registered verification suite. Several claims therein (including duplicate-state merging gain, orthogonal initialization attribution, Theorems 1–2, and Layer-1/Layer-2 conflation) were retracted. Please read [`../docs/14_audit_verification_and_archive.md`](../docs/14_audit_verification_and_archive.md) and [`../README.md`](../README.md) instead.
